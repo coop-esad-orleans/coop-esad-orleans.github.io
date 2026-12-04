@@ -1,0 +1,432 @@
+/* =========================================================
+   LA COOP · fonctionnement du site
+   ========================================================= */
+
+/* ----- Réglages à modifier ----- */
+const REGLAGES = {
+  // Adresse qui reçoit les réservations : À REMPLACER par celle de l'asso
+  email: "adresse-de-la-coop@exemple.fr",
+  // Créneaux d'ouverture (lundi = 1 … vendredi = 5), en heures décimales
+  jours: [1, 2, 3, 4, 5],
+  creneaux: [[13, 14], [15, 16]],
+};
+
+const CLE_PANIER = "la-coop-panier";
+const etat = { categorie: "tout", recherche: "", tri: "defaut", enStock: false };
+const choixCouleur = {}; // id produit -> index de la couleur choisie
+let panier = lirePanier();
+
+const $ = (sel) => document.querySelector(sel);
+const euros = (n) => n.toLocaleString(LANGUES[langue].locale, { style: "currency", currency: "EUR" });
+
+/* ---------------------------------------------------------
+   Langue : français par défaut, ou celle du téléphone de
+   l'étudiant·e si on la propose. Le choix est mémorisé.
+   --------------------------------------------------------- */
+const CLE_LANGUE = "la-coop-langue";
+let langue = (() => {
+  const l = localStorage.getItem(CLE_LANGUE) || (navigator.language || "fr").slice(0, 2);
+  return LANGUES[l] ? l : "fr";
+})();
+const T = (cle, ...args) => {
+  const v = TEXTES[langue]?.[cle] ?? TEXTES.fr[cle];
+  return typeof v === "function" ? v(...args) : v;
+};
+const nomProduit = (p) => PRODUITS_TRAD[langue]?.[p.id]?.[0] || p.nom;
+const detailProduit = (p) => PRODUITS_TRAD[langue]?.[p.id]?.[1] || p.detail;
+const nomCategorie = (c) => CATEGORIES_TRAD[langue]?.[c.id]?.[0] || c.nom;
+const accrocheCategorie = (c) => CATEGORIES_TRAD[langue]?.[c.id]?.[1] || c.accroche;
+const nomTeinte = (n) => TEINTES_TRAD[langue]?.[n] || n;
+const nomBadge = (b) => BADGES_TRAD[langue]?.[b] || b;
+const sansAccents = (t) => t.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
+
+/* ---------------------------------------------------------
+   Visuels dessinés (SVG) quand il n'y a pas de photo
+   --------------------------------------------------------- */
+function visuel(type, c) {
+  const trait = 'stroke="#1d1a1a" stroke-width="2.5" stroke-linejoin="round"';
+  const formes = {
+    tube: `<g transform="rotate(-28 60 60)">
+        <rect x="52" y="12" width="16" height="12" rx="2" fill="#1d1a1a"/>
+        <path d="M46 24h28v62l-4 12H50l-4-12z" fill="#fff" ${trait}/>
+        <rect x="46" y="48" width="28" height="26" fill="${c}" ${trait}/>
+        <path d="M48 98h24" ${trait}/></g>`,
+    pot: `<rect x="34" y="30" width="52" height="14" rx="3" fill="#1d1a1a"/>
+        <path d="M36 44h48v48a6 6 0 0 1-6 6H42a6 6 0 0 1-6-6z" fill="#fff" ${trait}/>
+        <rect x="36" y="58" width="48" height="26" fill="${c}" ${trait}/>`,
+    pinceau: [0, 1, 2].map((i) => `<g transform="rotate(${-40 + i * 14} 60 60) translate(${i * 4 - 4} 0)">
+        <rect x="56" y="40" width="8" height="70" rx="3" fill="${["#e95a93", "#efc95b", "#1d1a1a"][i]}" ${trait}/>
+        <rect x="55" y="26" width="10" height="16" fill="#cfcac0" ${trait}/>
+        <path d="M55 26c0-10 3-16 5-18 2 2 5 8 5 18z" fill="#3b2b22" ${trait}/></g>`).join(""),
+    crayon: [0, 1, 2].map((i) => `<g transform="rotate(${-35 + i * 10} 60 60) translate(${i * 9 - 9} 0)">
+        <rect x="54" y="24" width="12" height="74" fill="${c}" ${trait}/>
+        <path d="M54 24l6-16 6 16z" fill="#e8c9a0" ${trait}/>
+        <path d="M58 13l2-5 2 5z" fill="#1d1a1a"/></g>`).join(""),
+    feutre: `<g transform="rotate(-30 60 60)">
+        <rect x="50" y="22" width="20" height="72" rx="4" fill="#fff" ${trait}/>
+        <rect x="48" y="78" width="24" height="24" rx="4" fill="${c}" ${trait}/>
+        <path d="M54 22l3-10h6l3 10z" fill="#cfcac0" ${trait}/>
+        <path d="M59 12l1-5 1 5z" fill="#1d1a1a"/></g>`,
+    carnet: `<rect x="30" y="20" width="62" height="82" rx="4" fill="${c}" ${trait}/>
+        <rect x="74" y="20" width="6" height="82" fill="#1d1a1a" opacity=".25"/>
+        <rect x="40" y="38" width="30" height="14" rx="2" fill="#fff" ${trait}/>`,
+    papier: [2, 1, 0].map((i) => `<rect x="${28 + i * 6}" y="${22 + i * 6}" width="58" height="76" fill="${i ? "#fff" : "#f7f3ea"}" ${trait}/>`).join("")
+        + `<path d="M40 70c8-12 16 6 24-4s12 4 16-2" fill="none" stroke="#2f5bd3" stroke-width="4" stroke-linecap="round"/>`,
+    plaque: `<path d="M20 74 L64 96 L104 68 L60 46 Z" fill="${c}" ${trait}/>
+        <path d="M20 74 v8 L64 104 v-8 Z" fill="${c}" ${trait} style="filter:brightness(.85)"/>
+        <path d="M64 96 v8 L104 76 v-8 Z" fill="${c}" ${trait} style="filter:brightness(.7)"/>
+        <path d="M26 60 L64 80 L98 56 L60 36 Z" fill="${c}" ${trait} opacity=".9"/>`,
+    cutter: `<g transform="rotate(-35 60 60)">
+        <path d="M54 28h14v58a4 4 0 0 1-4 4h-6a4 4 0 0 1-4-4z" fill="#efc95b" ${trait}/>
+        <path d="M56 28V14l10 6v8z" fill="#d9d6cf" ${trait}/>
+        <rect x="58" y="44" width="6" height="14" rx="2" fill="#1d1a1a"/></g>`,
+    regle: `<g transform="rotate(-30 60 60)">
+        <rect x="18" y="50" width="84" height="20" rx="2" fill="#d9d6cf" ${trait}/>
+        ${Array.from({ length: 11 }, (_, i) => `<path d="M${24 + i * 7.5} 50v${i % 2 ? 6 : 10}" stroke="#1d1a1a" stroke-width="2"/>`).join("")}</g>`,
+    rouleau: `<ellipse cx="60" cy="60" rx="34" ry="34" fill="#efe1b8" ${trait}/>
+        <ellipse cx="60" cy="60" rx="16" ry="16" fill="#fff" ${trait}/>
+        <path d="M86 82l18 12" stroke="#efe1b8" stroke-width="14"/>`,
+  };
+  return `<svg viewBox="0 0 120 120" aria-hidden="true">${formes[type] || formes.papier}</svg>`;
+}
+
+/* ---------------------------------------------------------
+   Rayons : menu + tuiles
+   --------------------------------------------------------- */
+function afficherRayons() {
+  const boutons = [{ id: "tout", nom: T("toutVoir") }, ...CATEGORIES]
+    .map((c) => `<button data-categorie="${c.id}">${c.id === "tout" ? c.nom : nomCategorie(c)}</button>`).join("");
+  $("#rayons").innerHTML = boutons;
+
+  $("#tuiles").innerHTML = CATEGORIES.map((c) => {
+    const nb = PRODUITS.filter((p) => p.categorie === c.id).length;
+    return `<button class="tuile" data-categorie="${c.id}" style="--fond:${c.couleur}">
+      <span class="tuile-nom">${nomCategorie(c)}</span>
+      <span class="tuile-accroche">${accrocheCategorie(c)}</span>
+      <span class="tuile-nb">${T("tuileNb", nb)}</span>
+    </button>`;
+  }).join("");
+
+  document.querySelectorAll("[data-categorie]").forEach((b) =>
+    b.addEventListener("click", () => {
+      choisirCategorie(b.dataset.categorie);
+      if (b.classList.contains("tuile")) $("#catalogue").scrollIntoView({ behavior: "smooth" });
+    })
+  );
+}
+
+function choisirCategorie(id) {
+  etat.categorie = id;
+  document.querySelectorAll("#rayons button").forEach((b) =>
+    b.classList.toggle("actif", b.dataset.categorie === id)
+  );
+  const cat = CATEGORIES.find((c) => c.id === id);
+  $("#titre-catalogue").textContent = cat ? nomCategorie(cat) : T("toutCatalogue");
+  afficherProduits();
+}
+
+/* ---------------------------------------------------------
+   Catalogue
+   --------------------------------------------------------- */
+function produitsFiltres() {
+  const mots = sansAccents(etat.recherche).split(/\s+/).filter(Boolean);
+  let liste = PRODUITS.filter((p) => {
+    if (etat.categorie !== "tout" && p.categorie !== etat.categorie) return false;
+    if (etat.enStock && p.stock === "rupture") return false;
+    const cat = CATEGORIES.find((c) => c.id === p.categorie);
+    const texte = sansAccents([p.nom, p.detail, nomProduit(p), detailProduit(p), p.categorie, nomCategorie(cat),
+      ...(p.couleurs || []).flatMap((c) => [c.nom, nomTeinte(c.nom)])].join(" "));
+    return mots.every((m) => texte.includes(m));
+  });
+  const tris = {
+    "prix-croissant": (a, b) => a.prix - b.prix,
+    "prix-decroissant": (a, b) => b.prix - a.prix,
+    nom: (a, b) => nomProduit(a).localeCompare(nomProduit(b), langue),
+  };
+  if (tris[etat.tri]) liste = [...liste].sort(tris[etat.tri]);
+  return liste;
+}
+
+const STOCKS = { ok: "stockOk", peu: "stockPeu", rupture: "stockRupture" };
+
+function carte(p) {
+  const i = choixCouleur[p.id] || 0;
+  const couleur = p.couleurs ? p.couleurs[i].hex : p.couleurFixe || "#e95a93";
+  const image = p.image
+    ? `<img src="${p.image}" alt="${nomProduit(p)}" loading="lazy">`
+    : visuel(p.visuel, couleur);
+  const pastilles = p.couleurs
+    ? `<div class="teintes ${p.choixTexte ? "teintes-texte" : ""}" role="group" aria-label="${T("teinteAria")}">
+        ${p.couleurs.map((c, j) => p.choixTexte
+          ? `<button class="teinte-texte ${j === i ? "choisie" : ""}" data-teinte="${j}">${nomTeinte(c.nom)}</button>`
+          : `<button class="teinte ${j === i ? "choisie" : ""}" data-teinte="${j}" style="--teinte:${c.hex}" title="${nomTeinte(c.nom)}" aria-label="${nomTeinte(c.nom)}"></button>`
+        ).join("")}
+      </div>
+      <p class="teinte-nom">${nomTeinte(p.couleurs[i].nom)}</p>`
+    : "";
+  const rupture = p.stock === "rupture";
+  return `<article class="produit" data-id="${p.id}">
+    <div class="produit-visuel">
+      ${p.badge ? `<span class="badge">${nomBadge(p.badge)}</span>` : ""}
+      ${image}
+    </div>
+    <div class="produit-corps">
+      <p class="produit-rayon">${nomCategorie(CATEGORIES.find((c) => c.id === p.categorie))}</p>
+      <h3>${nomProduit(p)}</h3>
+      <p class="produit-detail">${detailProduit(p)}</p>
+      ${pastilles}
+      <div class="produit-bas">
+        <span class="prix">${euros(p.prix)}</span>
+        <span class="stock stock-${p.stock}">${T(STOCKS[p.stock])}</span>
+      </div>
+      <button class="bouton bouton-plein bouton-large ajouter" ${rupture ? "disabled" : ""}>
+        ${rupture ? T("indisponible") : T("ajouter")}
+      </button>
+    </div>
+  </article>`;
+}
+
+function afficherProduits() {
+  const liste = produitsFiltres();
+  $("#grille").innerHTML = liste.map(carte).join("");
+  $("#nb-resultats").textContent = T("nbProduits", liste.length);
+  $("#vide").hidden = liste.length > 0;
+}
+
+// Un seul écouteur pour toute la grille
+$("#grille").addEventListener("click", (e) => {
+  const fiche = e.target.closest(".produit");
+  if (!fiche) return;
+  const produit = PRODUITS.find((p) => p.id === fiche.dataset.id);
+
+  const teinte = e.target.closest("[data-teinte]");
+  if (teinte) {
+    choixCouleur[produit.id] = Number(teinte.dataset.teinte);
+    fiche.outerHTML = carte(produit);
+    return;
+  }
+  if (e.target.closest(".ajouter")) {
+    const couleur = produit.couleurs ? produit.couleurs[choixCouleur[produit.id] || 0].nom : null;
+    ajouterAuPanier(produit.id, couleur);
+    montrerToast(T("ajoute", `${nomProduit(produit)}${couleur ? " · " + nomTeinte(couleur) : ""}`));
+  }
+});
+
+/* ---------------------------------------------------------
+   Panier (gardé dans le navigateur)
+   --------------------------------------------------------- */
+function lirePanier() {
+  try {
+    const lu = JSON.parse(localStorage.getItem(CLE_PANIER)) || [];
+    return lu.filter((l) => PRODUITS.some((p) => p.id === l.id));
+  } catch {
+    return [];
+  }
+}
+function sauverPanier() {
+  localStorage.setItem(CLE_PANIER, JSON.stringify(panier));
+  afficherPanier();
+}
+
+function ajouterAuPanier(id, couleur) {
+  const ligne = panier.find((l) => l.id === id && l.couleur === couleur);
+  if (ligne) ligne.quantite++;
+  else panier.push({ id, couleur, quantite: 1 });
+  sauverPanier();
+  const pastille = $("#compteur-panier");
+  pastille.classList.remove("saute");
+  void pastille.offsetWidth; // relance l'animation
+  pastille.classList.add("saute");
+}
+
+function afficherPanier() {
+  const nb = panier.reduce((s, l) => s + l.quantite, 0);
+  $("#compteur-panier").textContent = nb;
+
+  if (!panier.length) {
+    $("#panier-lignes").innerHTML = `<p class="panier-vide">${T("panierVide")}</p>`;
+  } else {
+    $("#panier-lignes").innerHTML = panier.map((l, i) => {
+      const p = PRODUITS.find((x) => x.id === l.id);
+      const teinte = p.couleurs && p.couleurs.find((c) => c.nom === l.couleur);
+      const mini = p.image ? `<img src="${p.image}" alt="">` : visuel(p.visuel, teinte ? teinte.hex : p.couleurFixe || "#e95a93");
+      return `<div class="ligne" data-index="${i}">
+        <div class="ligne-visuel">${mini}</div>
+        <div class="ligne-infos">
+          <p class="ligne-nom">${nomProduit(p)}</p>
+          ${l.couleur ? `<p class="ligne-couleur">${nomTeinte(l.couleur)}</p>` : ""}
+          <div class="quantite">
+            <button data-action="moins" aria-label="${T("retirerUn")}">−</button>
+            <span>${l.quantite}</span>
+            <button data-action="plus" aria-label="${T("ajouterUn")}">+</button>
+          </div>
+        </div>
+        <div class="ligne-prix">
+          <strong>${euros(p.prix * l.quantite)}</strong>
+          <button class="lien" data-action="suppr">${T("retirer")}</button>
+        </div>
+      </div>`;
+    }).join("");
+  }
+  $("#total").textContent = euros(totalPanier());
+  $("#reserver").disabled = !panier.length;
+}
+
+const totalPanier = () =>
+  panier.reduce((s, l) => s + PRODUITS.find((p) => p.id === l.id).prix * l.quantite, 0);
+
+$("#panier-lignes").addEventListener("click", (e) => {
+  const bouton = e.target.closest("[data-action]");
+  if (!bouton) return;
+  const i = Number(bouton.closest(".ligne").dataset.index);
+  const action = bouton.dataset.action;
+  if (action === "plus") panier[i].quantite++;
+  if (action === "moins") panier[i].quantite--;
+  if (action === "suppr" || panier[i].quantite < 1) panier.splice(i, 1);
+  sauverPanier();
+});
+
+$("#vider").addEventListener("click", () => {
+  panier = [];
+  sauverPanier();
+});
+
+$("#reserver").addEventListener("click", () => {
+  const nom = $("#nom-client").value.trim();
+  const lignes = panier.map((l) => {
+    const p = PRODUITS.find((x) => x.id === l.id);
+    return `- ${l.quantite} × ${p.nom}${l.couleur ? " (" + l.couleur + ")" : ""} : ${euros(p.prix * l.quantite)}`;
+  });
+  const corps = [
+    "Bonjour la COOP,",
+    "",
+    "Je voudrais réserver :",
+    ...lignes,
+    "",
+    `Total : ${euros(totalPanier())}`,
+    "",
+    "Je passe le récupérer pendant une permanence.",
+    langue !== "fr" ? `(Langue du site : ${LANGUES[langue].nom})` : "",
+    nom ? `\n${nom}` : "",
+  ].join("\n");
+  const sujet = `Réservation${nom ? " · " + nom : ""}`;
+  window.location.href = `mailto:${REGLAGES.email}?subject=${encodeURIComponent(sujet)}&body=${encodeURIComponent(corps)}`;
+});
+
+/* Ouvrir / fermer le tiroir */
+function ouvrirPanier(ouvert) {
+  $("#panier").classList.toggle("ouvert", ouvert);
+  $("#panier").setAttribute("aria-hidden", String(!ouvert));
+  $("#voile").hidden = !ouvert;
+  document.body.classList.toggle("bloque", ouvert);
+}
+$("#ouvrir-panier").addEventListener("click", () => ouvrirPanier(true));
+$("#fermer-panier").addEventListener("click", () => ouvrirPanier(false));
+$("#voile").addEventListener("click", () => ouvrirPanier(false));
+document.addEventListener("keydown", (e) => e.key === "Escape" && ouvrirPanier(false));
+
+/* ---------------------------------------------------------
+   Petits plus
+   --------------------------------------------------------- */
+let minuteurToast;
+function montrerToast(texte) {
+  const t = $("#toast");
+  t.textContent = texte + " ";
+  const voir = document.createElement("button");
+  voir.className = "lien";
+  voir.id = "toast-voir";
+  voir.textContent = T("voirPanier");
+  t.append(voir);
+  t.classList.add("visible");
+  $("#toast-voir").onclick = () => ouvrirPanier(true);
+  clearTimeout(minuteurToast);
+  minuteurToast = setTimeout(() => t.classList.remove("visible"), 3200);
+}
+
+// « Ouvert maintenant » / « Fermé » selon l'heure
+function majStatut() {
+  const d = new Date();
+  const h = d.getHours() + d.getMinutes() / 60;
+  const ouvert = REGLAGES.jours.includes(d.getDay()) && REGLAGES.creneaux.some(([a, b]) => h >= a && h < b);
+  const statut = $("#statut-ouverture");
+  statut.textContent = ouvert ? T("ouvert") : T("ferme");
+  statut.classList.toggle("ouvert", ouvert);
+}
+
+$("#recherche").addEventListener("input", (e) => {
+  etat.recherche = e.target.value;
+  afficherProduits();
+});
+$("#recherche").addEventListener("keydown", (e) => {
+  if (e.key === "Enter") $("#catalogue").scrollIntoView({ behavior: "smooth" });
+});
+$("#tri").addEventListener("change", (e) => {
+  etat.tri = e.target.value;
+  afficherProduits();
+});
+$("#filtre-stock").addEventListener("change", (e) => {
+  etat.enStock = e.target.checked;
+  afficherProduits();
+});
+$("#tout-voir").addEventListener("click", () => {
+  $("#recherche").value = "";
+  etat.recherche = "";
+  choisirCategorie("tout");
+});
+
+/* Démarrage */
+document.querySelectorAll(".objet[data-visuel]").forEach((o) => {
+  o.innerHTML = visuel(o.dataset.visuel, o.dataset.couleur || "#e95a93");
+});
+appliquerLangue(langue);
+afficherPanier();
+setInterval(majStatut, 60000);
+
+/* ---------------------------------------------------------
+   Changement de langue
+   --------------------------------------------------------- */
+function appliquerLangue(l) {
+  langue = l;
+  localStorage.setItem(CLE_LANGUE, l);
+  document.documentElement.lang = l;
+  document.title = T("titre");
+  document.querySelectorAll("[data-t]").forEach((el) => (el.textContent = T(el.dataset.t)));
+  document.querySelectorAll("[data-t-html]").forEach((el) => (el.innerHTML = T(el.dataset.tHtml)));
+  document.querySelectorAll("[data-t-placeholder]").forEach((el) => (el.placeholder = T(el.dataset.tPlaceholder)));
+  document.querySelectorAll("[data-t-aria]").forEach((el) => el.setAttribute("aria-label", T(el.dataset.tAria)));
+  document.querySelectorAll("[data-t-alt]").forEach((el) => (el.alt = T(el.dataset.tAlt)));
+  $("#langue-nom").textContent = LANGUES[l].nom;
+  document.querySelectorAll("#langues-menu [data-langue]").forEach((b) =>
+    b.setAttribute("aria-checked", String(b.dataset.langue === l))
+  );
+  afficherRayons();
+  choisirCategorie(etat.categorie);
+  afficherPanier();
+  majStatut();
+}
+
+// Menu de la bulle : chaque langue est écrite dans sa propre langue
+$("#langues-menu").innerHTML = Object.entries(LANGUES).map(([id, l]) =>
+  `<li role="none"><button role="menuitemradio" data-langue="${id}" lang="${id}" aria-checked="${id === langue}">
+     <span class="langue-code">${l.code}</span>${l.nom}
+   </button></li>`).join("");
+
+function ouvrirMenuLangue(ouvert) {
+  $("#langues-menu").hidden = !ouvert;
+  $("#langues-bulle").setAttribute("aria-expanded", String(ouvert));
+  if (ouvert) $(`#langues-menu [data-langue="${langue}"]`).focus();
+}
+$("#langues-bulle").addEventListener("click", () => ouvrirMenuLangue($("#langues-menu").hidden));
+$("#langues-menu").addEventListener("click", (e) => {
+  const b = e.target.closest("[data-langue]");
+  if (!b) return;
+  appliquerLangue(b.dataset.langue);
+  ouvrirMenuLangue(false);
+  $("#langues-bulle").focus();
+});
+document.addEventListener("click", (e) => {
+  if (!e.target.closest("#langues")) ouvrirMenuLangue(false);
+});
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape" && !$("#langues-menu").hidden) ouvrirMenuLangue(false);
+});

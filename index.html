@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>La COOP · matériel d'art de l'ESAD Orléans</title>
+  <meta name="description" content="La COOP, l'association étudiante de l'ESAD Orléans : du matériel d'art à petit prix, en vente directement à l'école.">
+  <link rel="icon" href="images/logo.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Bandeau d'annonce, comme sur les sites de magasins -->
+  <div class="bandeau">
+    <div class="bandeau-defile">
+      <span data-t="bandeauHoraires">Ouverte du lundi au vendredi · 13h–14h et 15h–16h</span>
+      <span data-t="bandeauReserve">Réserve en ligne, récupère à l'école</span>
+      <span data-t="bandeauPrix">Prix étudiants toute l'année</span>
+      <span lang="mul">Bienvenue · Welcome · Bienvenido · 환영합니다</span>
+      <!-- copie pour une boucle sans trou -->
+      <span aria-hidden="true" data-t="bandeauHoraires">Ouverte du lundi au vendredi · 13h–14h et 15h–16h</span>
+      <span aria-hidden="true" data-t="bandeauReserve">Réserve en ligne, récupère à l'école</span>
+      <span aria-hidden="true" data-t="bandeauPrix">Prix étudiants toute l'année</span>
+      <span aria-hidden="true">Bienvenue · Welcome · Bienvenido · 환영합니다</span>
+    </div>
+  </div>
+
+  <header class="entete">
+    <a class="logo" href="#haut" aria-label="La COOP, accueil" data-t-aria="accueil">
+      <img src="images/logo.png" alt="">
+      <span class="logo-texte">La COOP<small>ESAD Orléans</small></span>
+    </a>
+
+    <form class="recherche" role="search" onsubmit="return false">
+      <input type="search" id="recherche" placeholder="Rechercher : acrylique, carton mousse…" aria-label="Rechercher un produit" data-t-placeholder="recherche" data-t-aria="rechercheAria">
+      <span class="recherche-icone" aria-hidden="true">⌕</span>
+    </form>
+
+    <div class="entete-actions">
+      <span class="statut" id="statut-ouverture"></span>
+      <button class="bouton-panier" id="ouvrir-panier" aria-label="Ouvrir le panier" data-t-aria="panierAria">
+        <span data-t="panier">Panier</span> <span class="pastille" id="compteur-panier">0</span>
+      </button>
+    </div>
+  </header>
+
+  <nav class="rayons" id="rayons" aria-label="Rayons" data-t-aria="rayonsAria"></nav>
+
+  <main id="haut">
+
+    <!-- Héros -->
+    <section class="heros">
+      <div class="heros-texte">
+        <p class="sur-titre" data-t="surTitre">L'asso des étudiant·es de l'ESAD Orléans</p>
+        <h1 data-t="h1">Tout le matériel pour créer, à prix étudiant.</h1>
+        <p class="heros-intro" data-t="intro">Peinture, dessin, papiers, maquette, outils : la COOP achète en gros et revend au plus juste, directement à l'école. Réserve ici, récupère pendant les permanences.</p>
+        <div class="heros-boutons">
+          <a class="bouton bouton-plein" href="#catalogue" data-t="voirCatalogue">Voir le catalogue</a>
+          <a class="bouton bouton-contour" href="#infos" data-t="horairesAcces">Horaires &amp; accès</a>
+        </div>
+      </div>
+      <div class="heros-visuel">
+        <!-- L'affiche d'ouverture en entier (français + anglais) -->
+        <div class="affiche">
+          <img src="images/affiche-ouverture.jpg" alt="Affiche de la COOP : ouverte du lundi au vendredi, de 13h à 14h et de 15h à 16h" data-t-alt="afficheAlt">
+        </div>
+        <!-- Outils dessinés (remplis par app.js) -->
+        <span aria-hidden="true" class="objet objet-tube" data-visuel="tube" data-couleur="#2f5bd3"></span>
+        <span aria-hidden="true" class="objet objet-crayon" data-visuel="crayon" data-couleur="#e95a93"></span>
+        <span aria-hidden="true" class="objet objet-pinceau" data-visuel="pinceau"></span>
+        <span class="sticker" aria-hidden="true" data-t-html="sticker">Prix<br>étudiants</span>
+      </div>
+    </section>
+
+    <!-- Atouts (comme les « livraison gratuite / retour 30 j » des boutiques) -->
+    <ul class="atouts">
+      <li><strong data-t="atout1t">Sur place</strong><span data-t="atout1">À l'ESAD, pas de frais de port</span></li>
+      <li><strong data-t="atout2t">Petits prix</strong><span data-t="atout2">Achat groupé, revente au juste prix</span></li>
+      <li><strong data-t="atout3t">Réservation</strong><span data-t="atout3">Ton panier mis de côté</span></li>
+      <li><strong data-t="atout4t">Par et pour</strong><span data-t="atout4">Une asso tenue par des étudiant·es</span></li>
+    </ul>
+
+    <!-- Rayons en tuiles -->
+    <section class="section">
+      <div class="section-tete">
+        <h2 data-t="nosRayons">Nos rayons</h2>
+      </div>
+      <div class="tuiles" id="tuiles"></div>
+    </section>
+
+    <!-- Catalogue -->
+    <section class="section" id="catalogue">
+      <div class="section-tete">
+        <h2 id="titre-catalogue">Tout le catalogue</h2>
+        <div class="outils-catalogue">
+          <span id="nb-resultats"></span>
+          <label class="case">
+            <input type="checkbox" id="filtre-stock"> <span data-t="enStock">En stock seulement</span>
+          </label>
+          <select id="tri" aria-label="Trier les produits" data-t-aria="triAria">
+            <option value="defaut" data-t="triDefaut">Trier : pertinence</option>
+            <option value="prix-croissant" data-t="triPrixCroissant">Prix croissant</option>
+            <option value="prix-decroissant" data-t="triPrixDecroissant">Prix décroissant</option>
+            <option value="nom" data-t="triNom">Nom A → Z</option>
+          </select>
+        </div>
+      </div>
+      <div class="grille" id="grille"></div>
+      <p class="vide" id="vide" hidden><span data-t="aucun">Aucun produit ne correspond. Essaie un autre mot, ou</span> <button class="lien" id="tout-voir" data-t="voisTout">vois tout le catalogue</button>.</p>
+    </section>
+
+    <!-- Comment ça marche -->
+    <section class="section etapes-section">
+      <div class="section-tete">
+        <h2 data-t="comment">Comment ça marche</h2>
+      </div>
+      <ol class="etapes">
+        <li>
+          <span class="etape-num">1</span>
+          <h3 data-t="etape1t">Remplis ton panier</h3>
+          <p data-t="etape1">Choisis tes produits et tes couleurs sur le site.</p>
+        </li>
+        <li>
+          <span class="etape-num">2</span>
+          <h3 data-t="etape2t">Envoie ta réservation</h3>
+          <p data-t="etape2">Le panier part par mail à la COOP, qui met tout de côté.</p>
+        </li>
+        <li>
+          <span class="etape-num">3</span>
+          <h3 data-t="etape3t">Passe à la COOP</h3>
+          <p data-t="etape3">Tu paies et récupères ton matériel pendant une permanence.</p>
+        </li>
+      </ol>
+    </section>
+
+    <!-- Infos pratiques -->
+    <section class="section infos" id="infos">
+      <div class="infos-bloc infos-horaires">
+        <h2 data-t="horaires">Horaires</h2>
+        <p class="infos-gros" data-t="lunVen">Du lundi au vendredi</p>
+        <p class="creneaux"><span data-t="creneau1">13h – 14h</span><span data-t="creneau2">15h – 16h</span></p>
+      </div>
+      <div class="infos-bloc infos-acces">
+        <h2 data-t="ouTrouver">Où nous trouver</h2>
+        <p class="infos-gros">ESAD Orléans</p>
+        <p data-t-html="ecole">École supérieure d'art et de design<br>14 rue Dupanloup, 45000 Orléans</p>
+        <p class="note" data-t="affichesRoses">Suis les affiches roses dans l'école.</p>
+      </div>
+      <div class="infos-bloc infos-asso">
+        <h2 data-t="asso">L'association</h2>
+        <p data-t="assoTexte">La COOP est une association étudiante. Les bénévoles commandent, rangent et vendent le matériel. Les bénéfices restent dans l'asso.</p>
+        <p class="note" data-t="rejoindre">Envie de rejoindre l'équipe ? Passe nous voir pendant une permanence.</p>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="pied">
+    <img src="images/logo.png" alt="" class="pied-logo">
+    <div>
+      <p data-t-html="piedAsso"><strong>La COOP</strong> · Association étudiante de l'ESAD Orléans</p>
+      <p class="note" data-t="piedNote">Prix indicatifs, paiement sur place. Les produits réservés sont gardés une semaine.</p>
+    </div>
+  </footer>
+
+  <!-- Panier (tiroir) -->
+  <div class="voile" id="voile" hidden></div>
+  <aside class="panier" id="panier" aria-label="Panier" data-t-aria="panier" aria-hidden="true">
+    <div class="panier-tete">
+      <h2 data-t="tonPanier">Ton panier</h2>
+      <button class="fermer" id="fermer-panier" aria-label="Fermer le panier" data-t-aria="fermer">×</button>
+    </div>
+    <div class="panier-lignes" id="panier-lignes"></div>
+    <div class="panier-pied">
+      <p class="total"><span data-t="total">Total</span><strong id="total">0,00 €</strong></p>
+      <label class="champ"><span data-t="prenom">Ton prénom et ta classe</span>
+        <input type="text" id="nom-client" placeholder="ex. Camille, 2e année DNA" data-t-placeholder="prenomPh">
+      </label>
+      <button class="bouton bouton-plein bouton-large" id="reserver" data-t="envoyer">Envoyer ma réservation</button>
+      <p class="note" data-t="envoyerNote">Ça ouvre ton application mail avec la liste. Paiement et retrait à la COOP.</p>
+      <button class="lien" id="vider" data-t="vider">Vider le panier</button>
+    </div>
+  </aside>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <!-- Bulle de langue -->
+  <div class="langues" id="langues">
+    <ul class="langues-menu" id="langues-menu" role="menu" hidden></ul>
+    <button class="langues-bulle" id="langues-bulle" aria-haspopup="true" aria-expanded="false" aria-label="Changer de langue" data-t-aria="langueAria">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M2.5 12h19M12 2.5c3 3 3 16 0 19M12 2.5c-3 3-3 16 0 19" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+      <span id="langue-nom">Français</span>
+    </button>
+  </div>
+
+  <script src="produits.js"></script>
+  <script src="traductions.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

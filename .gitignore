@@ -1,0 +1,13 @@
+# Espace bénévoles : reste uniquement sur l'ordinateur de la COOP
+caisse.html
+caisse.js
+caisse.css
+caisse-acces.js
+
+# Notes internes (contiennent le code bénévoles de départ)
+README.md
+
+# Divers
+images/capture.png
+.DS_Store
+.vscode/
