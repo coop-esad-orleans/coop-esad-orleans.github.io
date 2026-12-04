@@ -295,7 +295,7 @@ $("#reserver").addEventListener("click", () => {
   const nom = $("#nom-client").value.trim();
   const lignes = panier.map((l) => {
     const p = PRODUITS.find((x) => x.id === l.id);
-    return `- ${l.quantite} × ${p.nom}${l.couleur ? " (" + l.couleur + ")" : ""} : ${euros(p.prix * l.quantite)}`;
+    return `- ${l.quantite} × ${p.nom}${l.couleur ? " (" + l.couleur + ")" : ""} : ${eurosFr(p.prix * l.quantite)}`;
   });
   const corps = [
     "Bonjour la COOP,",
@@ -303,15 +303,16 @@ $("#reserver").addEventListener("click", () => {
     "Je voudrais réserver :",
     ...lignes,
     "",
-    `Total : ${euros(totalPanier())}`,
-    "",
-    "Je passe le récupérer pendant une permanence.",
+    `Total : ${eurosFr(totalPanier())}`,
     langue !== "fr" ? `(Langue du site : ${LANGUES[langue].nom})` : "",
     nom ? `\n${nom}` : "",
   ].join("\n");
   const sujet = `Réservation${nom ? " · " + nom : ""}`;
   window.location.href = `mailto:${REGLAGES.email}?subject=${encodeURIComponent(sujet)}&body=${encodeURIComponent(corps)}`;
 });
+
+// Le mail est lu par l'équipe : prix toujours au format français
+const eurosFr = (n) => n.toLocaleString("fr-FR", { style: "currency", currency: "EUR" });
 
 /* Ouvrir / fermer le tiroir */
 function ouvrirPanier(ouvert) {
