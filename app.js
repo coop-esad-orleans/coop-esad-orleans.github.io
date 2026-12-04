@@ -4,8 +4,8 @@
 
 /* ----- Réglages à modifier ----- */
 const REGLAGES = {
-  // Adresse qui reçoit les réservations : À REMPLACER par celle de l'asso
-  email: "adresse-de-la-coop@exemple.fr",
+  // Adresse qui reçoit les réservations
+  email: "lacoop.commandes@gmail.com",
   // Créneaux d'ouverture (lundi = 1 … vendredi = 5), en heures décimales
   jours: [1, 2, 3, 4, 5],
   creneaux: [[13, 14], [15, 16]],
