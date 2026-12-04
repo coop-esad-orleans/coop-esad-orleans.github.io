@@ -349,6 +349,36 @@ function majStatut() {
   const statut = $("#statut-ouverture");
   statut.textContent = ouvert ? T("ouvert") : T("ferme");
   statut.classList.toggle("ouvert", ouvert);
+  majHoraires(d, h, ouvert);
+}
+
+// Bloc « Horaires » : la semaine (aujourd'hui entouré) et la prochaine ouverture
+function majHoraires(d, h, ouvert) {
+  const ordre = [1, 2, 3, 4, 5, 6, 0]; // la semaine commence le lundi
+  const semaine = $("#semaine");
+  semaine.setAttribute("aria-label", T("semaineAria"));
+  semaine.innerHTML = ordre.map((j) => {
+    const classes = [REGLAGES.jours.includes(j) ? "ouvre" : "", j === d.getDay() ? "aujourdhui" : ""].join(" ");
+    return `<li class="${classes}" title="${T("joursLongs")[j]}">${T("joursCourts")[j]}</li>`;
+  }).join("");
+
+  const ligne = $("#infos-statut");
+  ligne.classList.toggle("ouvert", ouvert);
+  if (ouvert) {
+    const fin = REGLAGES.creneaux.find(([a, b]) => h >= a && h < b)[1];
+    ligne.textContent = T("ouvertJusqua", fin);
+    return;
+  }
+  // Cherche le prochain créneau, aujourd'hui puis les jours suivants
+  for (let k = 0; k < 8; k++) {
+    const jour = (d.getDay() + k) % 7;
+    if (!REGLAGES.jours.includes(jour)) continue;
+    const debut = REGLAGES.creneaux.map(([a]) => a).find((a) => k > 0 || a > h);
+    if (debut === undefined) continue;
+    const quand = k === 0 ? T("aujourdhui") : k === 1 ? T("demain") : T("jourDe", T("joursLongs")[jour]);
+    ligne.textContent = T("reouverture", quand, debut);
+    return;
+  }
 }
 
 $("#recherche").addEventListener("input", (e) => {

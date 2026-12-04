@@ -6,7 +6,7 @@
   <title>La COOP · matériel d'art de l'ESAD Orléans</title>
   <meta name="description" content="La COOP, l'association étudiante de l'ESAD Orléans : du matériel d'art à petit prix, en vente directement à l'école.">
   <link rel="icon" href="images/logo.png">
-  <link rel="stylesheet" href="style.css?v=202612042326">
+  <link rel="stylesheet" href="style.css?v=202612042330">
 </head>
 <body>
 
@@ -151,20 +151,33 @@
     <!-- Infos pratiques -->
     <section class="section infos" id="infos">
       <div class="infos-bloc infos-horaires">
-        <h2 data-t="horaires">Horaires</h2>
-        <p class="infos-gros" data-t="lunVen">Du lundi au vendredi</p>
+        <div class="infos-tete">
+          <span class="infos-icone" aria-hidden="true"><svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="11" fill="#fff" stroke="#1d1a1a" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/><path d="M16 9v7l5 3" fill="none" stroke="#1d1a1a" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/></svg></span>
+          <h2 data-t="horaires">Horaires</h2>
+        </div>
+        <!-- Semaine : les jours d'ouverture en jaune, aujourd'hui entouré (rempli par app.js) -->
+        <ol class="semaine" id="semaine" aria-label="Jours d'ouverture"></ol>
         <p class="creneaux"><span data-t="creneau1">13h – 14h</span><span data-t="creneau2">15h – 16h</span></p>
+        <p class="infos-statut" id="infos-statut"></p>
       </div>
       <div class="infos-bloc infos-acces">
-        <h2 data-t="ouTrouver">Où nous trouver</h2>
+        <div class="infos-tete">
+          <span class="infos-icone" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M16 29s-9-9.5-9-16a9 9 0 0 1 18 0c0 6.5-9 16-9 16z" fill="#fff" stroke="#1d1a1a" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/><circle cx="16" cy="13" r="3.5" fill="#e95a93" stroke="#1d1a1a" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/></svg></span>
+          <h2 data-t="ouTrouver">Où nous trouver</h2>
+        </div>
         <p class="infos-gros">ESAD Orléans</p>
         <p data-t-html="ecole">École supérieure d'art et de design<br>14 rue Dupanloup, 45000 Orléans</p>
-        <p class="note" data-t="affichesRoses">Suis les affiches roses dans l'école.</p>
+        <p class="infos-astuce" data-t="affichesRoses">Suis les affiches roses dans l'école.</p>
+        <a class="bouton bouton-infos" href="https://www.google.com/maps/search/?api=1&amp;query=ESAD+Orl%C3%A9ans+14+rue+Dupanloup+45000+Orl%C3%A9ans" target="_blank" rel="noopener" data-t="itineraire">Voir l'itinéraire</a>
       </div>
       <div class="infos-bloc infos-asso">
-        <h2 data-t="asso">L'association</h2>
+        <div class="infos-tete">
+          <span class="infos-icone" aria-hidden="true"><svg viewBox="0 0 32 32"><circle cx="11" cy="11" r="4" fill="#efc95b" stroke="#1d1a1a" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/><circle cx="22" cy="11" r="4" fill="#e95a93" stroke="#1d1a1a" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/><path d="M4 26c0-5 3-8 7-8s7 3 7 8M15 26c0-5 3-8 7-8s7 3 7 8" fill="#fff" stroke="#1d1a1a" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/></svg></span>
+          <h2 data-t="asso">L'association</h2>
+        </div>
         <p data-t="assoTexte">La COOP est une association étudiante. Les bénévoles commandent, rangent et vendent le matériel. Les bénéfices restent dans l'asso.</p>
-        <p class="note" data-t="rejoindre">Envie de rejoindre l'équipe ? Passe nous voir pendant une permanence.</p>
+        <p class="infos-astuce" data-t="rejoindre">Envie de rejoindre l'équipe ? Passe nous voir pendant une permanence.</p>
+        <a class="bouton bouton-infos" href="mailto:lacoop.commandes@gmail.com?subject=Rejoindre%20la%20COOP" data-t="nousEcrire">Nous écrire</a>
       </div>
       <div class="infos-bloc infos-insta">
         <h2 data-t="instaTitre">Suis-nous</h2>
@@ -215,8 +228,8 @@
     </button>
   </div>
 
-  <script src="produits.js?v=202612042326"></script>
-  <script src="traductions.js?v=202612042326"></script>
-  <script src="app.js?v=202612042326"></script>
+  <script src="produits.js?v=202612042330"></script>
+  <script src="traductions.js?v=202612042330"></script>
+  <script src="app.js?v=202612042330"></script>
 </body>
 </html>
