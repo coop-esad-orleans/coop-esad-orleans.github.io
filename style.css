@@ -294,6 +294,49 @@ select { font: inherit; padding: .5rem .8rem; border: var(--bord); border-radius
 .pied-insta a { display: inline-flex; align-items: center; gap: .4rem; color: var(--jaune); text-decoration: none; }
 .pied-insta a:hover { text-decoration: underline; }
 
+/* L'équipe */
+.equipe .section-tete { flex-direction: column; align-items: center; text-align: center; gap: .4rem; }
+.equipe-intro { max-width: 36rem; margin: 0; font-weight: 200; font-size: 1.05rem; }
+.equipe-grille {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 1.6rem 1.2rem; align-items: stretch;
+  max-width: 1200px; margin: 0 auto; padding: 0; list-style: none;
+}
+/* Chaque membre : un petit polaroïd posé de travers */
+.membre {
+  display: flex; flex-direction: column; align-items: center;
+  padding: .6rem .6rem .8rem; text-align: center; background: #fff;
+  border: var(--bord); border-radius: 6px; box-shadow: 4px 4px 0 var(--encre);
+  transform: rotate(var(--r)); transition: transform .2s, box-shadow .2s;
+}
+.membre:hover { transform: rotate(0deg) translateY(-4px) scale(1.03); box-shadow: 6px 6px 0 var(--rose); z-index: 1; position: relative; }
+.membre-photo { align-self: stretch; aspect-ratio: 1; overflow: hidden; border: 1.5px solid var(--encre); border-radius: 3px; background: #f6efe2; }
+.membre-photo img { width: 100%; height: 100%; object-fit: cover; }
+.initiales {
+  display: grid; place-items: center; width: 100%; height: 100%;
+  font-family: "Bowlby One", var(--titre); font-size: 2.2rem; color: #fff; background: var(--fond);
+}
+.initiales[style*="jaune"] { color: var(--encre); }
+
+/* Nom : prénom léger, NOM en capitales grasses */
+.membre-nom { margin: .65rem 0 0; font-size: .9rem; font-weight: 200; line-height: 1.15; }
+.membre-nom strong { display: block; font-family: var(--titre); font-weight: 400; font-size: .84rem; letter-spacing: .03em; overflow-wrap: anywhere; }
+
+/* Rôle : juste sous le nom, en rose, petites capitales espacées, coupures équilibrées */
+.membre-roles {
+  display: flex; flex-direction: column; align-items: center; gap: .3rem;
+  margin: .55rem 0 .7rem; padding: 0; list-style: none;
+}
+.membre-roles li {
+  max-width: 100%; font-size: .66rem; font-weight: 600; line-height: 1.3;
+  text-transform: uppercase; letter-spacing: .07em; text-wrap: balance;
+  color: var(--rose-fonce);
+}
+.membre-roles li + li { padding-top: .3rem; border-top: 1.5px solid #f3c6d8; }
+.membre-roles small { display: block; margin-top: .1rem; font-size: .66rem; font-weight: 200; text-transform: none; letter-spacing: 0; color: var(--gris); }
+
+/* Classe : toujours alignée en bas de la carte */
+.membre-classe { margin: auto 0 0; padding: .18rem .6rem; font-size: .72rem; font-weight: 600; background: var(--jaune); border-radius: 999px; white-space: nowrap; }
+
 /* Pied de page */
 .pied { display: flex; align-items: center; gap: 1.2rem; padding: 2rem clamp(1rem, 4vw, 3rem); background: var(--encre); color: #fff; }
 .pied p { margin: .2rem 0; }
@@ -360,6 +403,7 @@ select { font: inherit; padding: .5rem .8rem; border: var(--bord); border-radius
   .tuiles { grid-template-columns: 1fr 1fr; }
   .tuile { min-height: 130px; }
   .etapes, .infos { grid-template-columns: 1fr; }
+  .equipe-grille { grid-template-columns: repeat(2, 1fr); gap: 1.2rem .9rem; }
   .insta-qr, .insta-scan { display: none; }
   .infos-insta { align-items: flex-start; }
   .etapes { gap: 2.4rem; }

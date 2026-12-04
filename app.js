@@ -427,6 +427,7 @@ function appliquerLangue(l) {
   document.querySelectorAll("#langues-menu [data-langue]").forEach((b) =>
     b.setAttribute("aria-checked", String(b.dataset.langue === l))
   );
+  afficherEquipe();
   afficherRayons();
   choisirCategorie(etat.categorie);
   afficherPanier();
@@ -458,3 +459,30 @@ document.addEventListener("click", (e) => {
 document.addEventListener("keydown", (e) => {
   if (e.key === "Escape" && !$("#langues-menu").hidden) ouvrirMenuLangue(false);
 });
+
+/* ---------------------------------------------------------
+   L'équipe (membres.js) : photo, ou initiales en attendant
+   --------------------------------------------------------- */
+// « Trésorière adjointe (1er semestre) » : la précision passe dessous, en petit
+function formatRole(texte) {
+  const m = texte.match(/^(.*?)\s*\((.+)\)$/);
+  return m ? `${m[1]}<small>${m[2]}</small>` : texte;
+}
+
+function afficherEquipe() {
+  const liste = [...MEMBRES].sort((a, b) => a.nom.localeCompare(b.nom, "fr"));
+  const couleurs = ["var(--rose)", "var(--jaune)", "#2f5bd3", "var(--encre)"];
+  $("#equipe-intro").textContent = T("equipeIntro", liste.length);
+  $("#equipe-grille").innerHTML = liste.map((m, i) => {
+    const nomComplet = `${m.prenom} ${m.nom.toUpperCase()}`;
+    const visuel = m.photo
+      ? `<img src="${m.photo}" alt="${nomComplet}" loading="lazy">`
+      : `<span class="initiales" style="--fond:${couleurs[i % 4]}" aria-hidden="true">${m.prenom[0]}${m.nom[0]}</span>`;
+    return `<li class="membre" style="--r:${[-2, 1.5, -1, 2, -1.5][i % 5]}deg">
+      <div class="membre-photo">${visuel}</div>
+      <p class="membre-nom">${m.prenom}<br><strong>${m.nom.toUpperCase()}</strong></p>
+      <ul class="membre-roles">${(m.roles || []).map((r) => `<li>${formatRole(ROLES_TRAD[langue]?.[r] || r)}</li>`).join("")}</ul>
+      ${m.annee ? `<p class="membre-classe">${T("classe", m.annee, m.filiere)}</p>` : ""}
+    </li>`;
+  }).join("");
+}
