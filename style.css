@@ -225,7 +225,11 @@ select { font: inherit; padding: .5rem .8rem; border: var(--bord); border-radius
 .etape:nth-child(3) { --r: -.7deg; --fond-icone: #fff; background: var(--jaune); }
 .etape:hover { transform: rotate(0deg) translateY(-3px); box-shadow: 7px 7px 0 var(--encre); }
 /* Titre centré, à côté de sa bulle numérotée */
-.etape-tete { display: flex; align-items: center; justify-content: center; gap: .6rem; }
+.etape-tete {
+  display: inline-flex; align-items: center; gap: .55rem; max-width: 100%;
+  padding: .3rem .95rem .3rem .3rem; background: var(--papier); border: var(--bord); border-radius: 999px;
+}
+.etape:nth-child(3) .etape-tete { background: #fff; }
 .etape-num {
   flex: none; display: grid; place-items: center; width: 2.2rem; height: 2.2rem;
   font-family: "Bowlby One", var(--titre); font-size: 1rem; line-height: 1;
