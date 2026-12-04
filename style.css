@@ -211,33 +211,34 @@ select { font: inherit; padding: .5rem .8rem; border: var(--bord); border-radius
 .vide { text-align: center; padding: 3rem 1rem; font-size: 1.1rem; }
 
 /* Comment ça marche */
+.etapes-section .section-tete { justify-content: center; text-align: center; }
 .etapes-section { background: var(--rose); border-top: var(--bord); border-bottom: var(--bord); }
-.etapes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3rem; margin: 0; padding: 0; list-style: none; counter-reset: etape; }
+.etapes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2.6rem; max-width: 1080px; margin: 0 auto; padding: 0; list-style: none; counter-reset: etape; }
 .etape {
-  position: relative; display: flex; flex-direction: column; align-items: flex-start; gap: 1.4rem;
-  min-height: 230px; padding: 1.6rem 1.6rem 1.8rem;
-  background: #fff; border: var(--bord); border-radius: 22px; box-shadow: 6px 6px 0 var(--encre);
+  position: relative; display: flex; flex-direction: column; align-items: flex-start; gap: 1rem;
+  min-height: 160px; padding: 1.2rem 1.3rem 1.3rem;
+  background: #fff; border: var(--bord); border-radius: 18px; box-shadow: 5px 5px 0 var(--encre);
   transform: rotate(var(--r, 0deg)); transition: transform .2s, box-shadow .2s;
 }
 .etape:nth-child(1) { --r: -1.2deg; --fond-icone: var(--jaune); }
 .etape:nth-child(2) { --r: .9deg; --fond-icone: #2f5bd3; }
 .etape:nth-child(3) { --r: -.7deg; --fond-icone: #fff; background: var(--jaune); }
-.etape:hover { transform: rotate(0deg) translateY(-4px); box-shadow: 9px 9px 0 var(--encre); }
+.etape:hover { transform: rotate(0deg) translateY(-3px); box-shadow: 7px 7px 0 var(--encre); }
 /* Grand numéro détouré en fond de carte */
 .etape-num {
-  position: absolute; top: .2rem; right: 1.1rem;
-  font-family: "Bowlby One", var(--titre); font-size: 6rem; line-height: 1;
+  position: absolute; top: .3rem; right: .9rem;
+  font-family: "Bowlby One", var(--titre); font-size: 4.2rem; line-height: 1;
   color: transparent; -webkit-text-stroke: 2px var(--encre);
 }
 .etape-icone {
-  display: grid; place-items: center; width: 88px; height: 88px;
+  display: grid; place-items: center; width: 64px; height: 64px;
   background: var(--fond-icone); border: var(--bord); border-radius: 50%;
 }
-.etape-icone svg { width: 54px; height: 54px; }
-.etape h3 { margin-top: auto; font-size: clamp(1.3rem, 2vw, 1.7rem); }
+.etape-icone svg { width: 44px; height: 44px; }
+.etape h3 { margin-top: auto; font-size: clamp(1.1rem, 1.6vw, 1.35rem); }
 /* Flèches entre les étapes */
 .etape:not(:last-child)::after {
-  content: ""; position: absolute; top: 50%; right: -2.75rem; width: 2.2rem; height: 2.2rem;
+  content: ""; position: absolute; top: 50%; right: -2.3rem; width: 1.8rem; height: 1.8rem;
   transform: translateY(-50%) rotate(calc(-1 * var(--r)));
   background: no-repeat center / contain url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M3 12h16M13 5l7 7-7 7' fill='none' stroke='%231d1a1a' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
 }
@@ -322,13 +323,13 @@ select { font: inherit; padding: .5rem .8rem; border: var(--bord); border-radius
   .tuiles { grid-template-columns: 1fr 1fr; }
   .tuile { min-height: 130px; }
   .etapes, .infos { grid-template-columns: 1fr; }
-  .etapes { gap: 2.8rem; }
-  .etape { min-height: 0; flex-direction: row; align-items: center; padding: 1.2rem 1.4rem; }
+  .etapes { gap: 2.4rem; }
+  .etape { min-height: 0; flex-direction: row; align-items: center; padding: .9rem 1.1rem; }
   .etape h3 { margin-top: 0; max-width: 60%; }
-  .etape-icone { flex: none; width: 70px; height: 70px; }
-  .etape-icone svg { width: 42px; height: 42px; }
-  .etape-num { font-size: 4.2rem; top: 50%; transform: translateY(-50%); }
-  .etape:not(:last-child)::after { top: auto; bottom: -2.55rem; right: 50%; transform: translateX(50%) rotate(90deg); }
+  .etape-icone { flex: none; width: 54px; height: 54px; }
+  .etape-icone svg { width: 34px; height: 34px; }
+  .etape-num { font-size: 3.2rem; top: 50%; transform: translateY(-50%); }
+  .etape:not(:last-child)::after { top: auto; bottom: -2.2rem; right: 50%; transform: translateX(50%) rotate(90deg); }
   .grille { grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: .8rem; }
   .produit h3 { font-size: .98rem; }
 }
