@@ -702,6 +702,9 @@ $("#form-idees").addEventListener("submit", async (e) => {
       }),
     });
     if (!reponse.ok) throw new Error(reponse.status);
+    // FormSubmit répond 200 même quand il refuse (formulaire pas encore activé…)
+    const resultat = await reponse.json().catch(() => ({}));
+    if (String(resultat.success) !== "true") throw new Error(resultat.message || "refusé");
     ideeDernierEnvoi = Date.now();
     $("#idees-formulaire").hidden = true;
     $("#idees-merci").hidden = false;
