@@ -481,7 +481,6 @@ function formatRole(texte) {
 function afficherEquipe() {
   const liste = [...MEMBRES].sort((a, b) => a.nom.localeCompare(b.nom, "fr"));
   const couleurs = ["var(--rose)", "var(--jaune)", "#2f5bd3", "var(--encre)"];
-  $("#equipe-intro").textContent = T("equipeIntro", liste.length);
   $("#equipe-grille").innerHTML = liste.map((m, i) => {
     const nomComplet = `${m.prenom} ${m.nom.toUpperCase()}`;
     const visuel = m.photo
