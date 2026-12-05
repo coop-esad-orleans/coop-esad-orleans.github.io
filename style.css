@@ -110,7 +110,28 @@ h1, h2, h3 { font-family: var(--titre); font-weight: 400; line-height: 1.05; mar
 .sur-titre { display: inline-block; margin: 0 0 1rem; padding: .3rem .8rem; background: #fff; border: var(--bord); border-radius: 999px; font-size: .85rem; }
 .heros h1 { font-size: clamp(2.3rem, 5.5vw, 4.6rem); line-height: 1.2; }
 .heros-intro { max-width: 33rem; font-size: 1.12rem; font-weight: 600; line-height: 1.55; color: var(--encre); margin: 1.3rem 0 1.9rem; }
-.heros-boutons { display: flex; flex-wrap: wrap; gap: .8rem; }
+.heros-boutons { display: flex; flex-wrap: wrap; gap: 1rem; }
+.bouton-heros {
+  display: inline-flex; align-items: center; gap: .75rem;
+  padding: .9rem 1.5rem; font-size: 1.05rem; font-weight: 600; text-decoration: none;
+  border: var(--bord); border-radius: 999px;
+  transition: transform .12s, box-shadow .12s, background .15s, color .15s;
+}
+.bouton-heros:hover { transform: translate(-2px, -2px); }
+.bouton-heros:active { transform: translate(3px, 3px); box-shadow: 0 0 0 var(--encre) !important; }
+.bouton-heros:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+.bh-icone { display: grid; place-items: center; width: 1.9rem; height: 1.9rem; border-radius: 50%; }
+.bh-icone svg { width: 1.15rem; height: 1.15rem; }
+/* Voir le catalogue : noir, flèche dans un rond rose */
+.bouton-heros-plein { padding-right: .55rem; color: #fff; background: var(--encre); box-shadow: 5px 5px 0 var(--rose); }
+.bouton-heros-plein:hover { box-shadow: 7px 7px 0 var(--rose); }
+.bouton-heros-plein .bh-icone { width: 2.4rem; height: 2.4rem; color: var(--encre); background: var(--rose); border: 2px solid var(--encre); transition: transform .2s; }
+.bouton-heros-plein:hover .bh-icone { transform: translateX(4px); }
+/* Horaires & accès : blanc, horloge */
+.bouton-heros-contour { color: var(--encre); background: #fff; box-shadow: 5px 5px 0 var(--encre); }
+.bouton-heros-contour:hover { background: var(--papier); box-shadow: 7px 7px 0 var(--encre); }
+.bouton-heros-contour .bh-icone { width: 1.6rem; height: 1.6rem; margin-left: -.3rem; background: var(--jaune); border: 2px solid var(--encre); }
+.bouton-heros-contour .bh-icone svg { width: 1rem; height: 1rem; }
 .heros-visuel { position: relative; aspect-ratio: 1; max-width: 480px; justify-self: center; width: 100%; }
 
 /* L'affiche d'ouverture en entier, posée un peu de travers */
