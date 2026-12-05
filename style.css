@@ -143,12 +143,26 @@ h1, h2, h3 { font-family: var(--titre); font-weight: 400; line-height: 1.05; mar
 /* ----- Atouts ----- */
 .atouts {
   display: grid; grid-template-columns: repeat(4, 1fr); margin: 0; padding: 0; list-style: none;
-  border-bottom: var(--bord); background: #fff;
+  background: var(--encre); color: #fff; border-bottom: var(--bord);
 }
-.atouts li { padding: 1.1rem clamp(1rem, 2vw, 2rem); border-right: var(--bord); }
+.atouts li {
+  display: flex; align-items: center; gap: .9rem;
+  padding: 1.3rem clamp(1rem, 2.2vw, 2.2rem);
+  border-right: 1.5px dashed #4a4442;
+}
 .atouts li:last-child { border-right: 0; }
-.atouts strong { display: block; font-family: var(--titre); font-weight: 400; color: var(--rose-fonce); }
-.atouts span { font-weight: 200; font-size: .92rem; }
+.atout-icone {
+  flex: none; display: grid; place-items: center; width: 54px; height: 54px;
+  border-radius: 50%; border: 2px solid var(--encre); box-shadow: 0 0 0 2px var(--jaune);
+  background: var(--jaune); transition: transform .25s;
+}
+.atouts li:nth-child(2) .atout-icone { background: #fff; }
+.atouts li:nth-child(3) .atout-icone { background: var(--rose); }
+.atouts li:nth-child(4) .atout-icone { background: #fff; }
+.atouts li:hover .atout-icone { transform: rotate(-10deg) scale(1.08); }
+.atout-icone svg { width: 32px; height: 32px; }
+.atouts strong { display: block; font-family: var(--titre); font-weight: 400; font-size: 1.05rem; color: var(--jaune); }
+.atouts div span { display: block; margin-top: .15rem; font-weight: 600; font-size: .88rem; line-height: 1.35; color: #e9e3dc; }
 
 /* ----- Sections ----- */
 .section { padding: clamp(2rem, 5vw, 4rem) clamp(1rem, 4vw, 3rem); }
@@ -457,7 +471,10 @@ body.bloque .langues { display: none; }
   .langues-bulle { padding: .65rem 1rem .65rem .8rem; font-size: .95rem; }
   .atouts { grid-template-columns: 1fr 1fr; }
   .atouts li:nth-child(2) { border-right: 0; }
-  .atouts li:nth-child(-n+2) { border-bottom: var(--bord); }
+  .atouts li:nth-child(-n+2) { border-bottom: 1.5px dashed #4a4442; }
+  .atouts li { flex-direction: column; align-items: flex-start; gap: .6rem; padding: 1rem; }
+  .atout-icone { width: 44px; height: 44px; }
+  .atout-icone svg { width: 26px; height: 26px; }
   .tuiles { grid-template-columns: 1fr 1fr; }
   .tuile { min-height: 130px; }
   .etapes, .infos { grid-template-columns: 1fr; }
@@ -488,7 +505,7 @@ html:lang(ko) .atouts strong, html:lang(ko) .sticker, html:lang(ko) .logo-texte 
 html:lang(ko) .prix, html:lang(ko) .total strong, html:lang(ko) .creneaux span { font-family: "Bowlby One", sans-serif; }
 html:lang(ko) .creneaux span { font-family: var(--titre); font-weight: 800; }
 html:lang(ko) .heros h1 { line-height: 1.2; }
-html:lang(ko) .heros-intro, html:lang(ko) .note, html:lang(ko) .produit-detail, html:lang(ko) .atouts span,
+html:lang(ko) .heros-intro, html:lang(ko) .note, html:lang(ko) .produit-detail, html:lang(ko) .atouts div span,
 html:lang(ko) .tuile-accroche, html:lang(ko) .infos-bloc p, html:lang(ko) .insta-scan { font-weight: 400; }
 
 /* ----- Bulle de langue ----- */
