@@ -103,8 +103,15 @@ const OBJETS_RAYONS = {
 };
 
 function afficherRayons() {
-  const boutons = [{ id: "tout", nom: T("toutVoir") }, ...CATEGORIES]
-    .map((c) => `<button data-categorie="${c.id}">${c.id === "tout" ? c.nom : nomCategorie(c)}</button>`).join("");
+  // Barre des rayons : pastille de couleur + nom + nombre d'articles
+  const boutons = [{ id: "tout", couleur: "conic-gradient(var(--rose) 0 25%, var(--jaune) 0 50%, #2f5bd3 0 75%, var(--encre) 0)" }, ...CATEGORIES]
+    .map((c) => {
+      const nb = c.id === "tout" ? PRODUITS.length : PRODUITS.filter((p) => p.categorie === c.id).length;
+      const nom = c.id === "tout" ? T("toutVoir") : nomCategorie(c);
+      return `<button data-categorie="${c.id}">
+        <span class="rayon-pastille" style="background:${c.couleur}" aria-hidden="true"></span>${nom}<span class="rayon-nb">${nb}</span>
+      </button>`;
+    }).join("");
   $("#rayons").innerHTML = boutons;
 
   $("#tuiles").innerHTML = CATEGORIES.map((c) => {
@@ -121,7 +128,8 @@ function afficherRayons() {
   document.querySelectorAll("[data-categorie]").forEach((b) =>
     b.addEventListener("click", () => {
       choisirCategorie(b.dataset.categorie);
-      if (b.classList.contains("tuile")) $("#catalogue").scrollIntoView({ behavior: "smooth" });
+      // On descend jusqu'au catalogue, déjà filtré sur le rayon choisi
+      $("#catalogue").scrollIntoView({ behavior: "smooth" });
     })
   );
 }
@@ -420,6 +428,13 @@ $("#tout-voir").addEventListener("click", () => {
   etat.recherche = "";
   choisirCategorie("tout");
 });
+
+// Hauteur de l'en-tête rose : la barre des rayons se colle juste dessous
+function majHauteurEntete() {
+  document.documentElement.style.setProperty("--haut-entete", $(".entete").offsetHeight + "px");
+}
+window.addEventListener("resize", majHauteurEntete);
+majHauteurEntete();
 
 /* Démarrage */
 document.querySelectorAll(".objet[data-visuel]").forEach((o) => {

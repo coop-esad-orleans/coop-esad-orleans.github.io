@@ -84,9 +84,20 @@ h1, h2, h3 { font-family: var(--titre); font-weight: 400; line-height: 1.05; mar
   padding: .6rem clamp(1rem, 4vw, 3rem);
   background: #fff; border-bottom: var(--bord);
 }
-.rayons button { flex: none; padding: .45rem 1rem; border: 2px solid transparent; border-radius: 999px; background: none; }
-.rayons button:hover { border-color: var(--encre); }
-.rayons button.actif { background: var(--encre); color: #fff; }
+.rayons { position: sticky; top: var(--haut-entete, 76px); z-index: 19; }
+.rayons button {
+  flex: none; display: inline-flex; align-items: center; gap: .5rem;
+  padding: .4rem .5rem .4rem .7rem; border: 2px solid transparent; border-radius: 999px; background: none;
+  transition: background .15s, border-color .15s;
+}
+.rayons button:hover { border-color: var(--encre); background: var(--papier); }
+.rayons button.actif { background: var(--encre); border-color: var(--encre); color: #fff; }
+.rayon-pastille { width: .85rem; height: .85rem; border-radius: 50%; border: 1.5px solid var(--encre); }
+.rayons button.actif .rayon-pastille { border-color: #fff; }
+.rayon-nb { min-width: 1.5rem; padding: .05rem .4rem; font-size: .72rem; text-align: center; background: #f1ebe1; color: var(--encre); border-radius: 999px; }
+.rayons button.actif .rayon-nb { background: var(--jaune); }
+/* Le titre du catalogue ne passe pas sous l'en-tête et la barre collants */
+#catalogue { scroll-margin-top: calc(var(--haut-entete, 76px) + 50px); }
 
 /* ----- Boutons ----- */
 .bouton {
