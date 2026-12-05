@@ -41,5 +41,5 @@ const MEMBRES = [
   { prenom: "Sonia", nom: "Likafia", annee: 3, filiere: "DAD", roles: ["Responsable des commandes fournisseurs"], photo: "images/equipe/sonia.jpg" },
   { prenom: "Dounia", nom: "Ballage", annee: 1, filiere: "DNA", roles: ["Assistant ventes"], photo: "images/equipe/dounia.jpg" },
   { prenom: "Amel", nom: "Zlif", annee: 4, filiere: "", roles: ["Agent volante"], photo: "images/equipe/amel.jpg" },
-  { prenom: "Maryna", nom: "Verzun", annee: 1, filiere: "DNA", roles: [], photo: "images/equipe/maryna.jpg" }, // rôle à compléter
+  { prenom: "Maryna", nom: "Verzun", annee: 1, filiere: "DNA", roles: ["Assistante ventes"], photo: "images/equipe/maryna.jpg" },
 ];

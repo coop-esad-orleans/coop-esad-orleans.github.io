@@ -499,7 +499,7 @@ const ROLES_TRAD = {
     "Chargé des stocks": "Stock management", "Chargé des relations": "External relations",
     "Community manager": "Community manager", "Community manager adjoint": "Deputy community manager",
     "Graphiste": "Graphic designer", "Graphiste adjoint": "Assistant graphic designer", "Graphiste adjointe": "Assistant graphic designer",
-    "Agent volant": "Floating volunteer", "Agent volante": "Floating volunteer", "Assistant ventes": "Sales assistant",
+    "Agent volant": "Floating volunteer", "Agent volante": "Floating volunteer", "Assistant ventes": "Sales assistant", "Assistante ventes": "Sales assistant",
   },
   es: {
     "Président": "Presidente", "Vice-présidente": "Vicepresidenta", "Trésorière": "Tesorera",
@@ -511,7 +511,7 @@ const ROLES_TRAD = {
     "Chargé des stocks": "Gestión del stock", "Chargé des relations": "Relaciones externas",
     "Community manager": "Community manager", "Community manager adjoint": "Apoyo en redes sociales",
     "Graphiste": "Diseño gráfico", "Graphiste adjoint": "Apoyo en diseño gráfico", "Graphiste adjointe": "Apoyo en diseño gráfico",
-    "Agent volant": "Apoyo polivalente", "Agent volante": "Apoyo polivalente", "Assistant ventes": "Apoyo en ventas",
+    "Agent volant": "Apoyo polivalente", "Agent volante": "Apoyo polivalente", "Assistant ventes": "Apoyo en ventas", "Assistante ventes": "Apoyo en ventas",
   },
   ko: {
     "Président": "회장", "Vice-présidente": "부회장", "Trésorière": "회계",
@@ -523,6 +523,6 @@ const ROLES_TRAD = {
     "Chargé des stocks": "재고 담당", "Chargé des relations": "대외 협력 담당",
     "Community manager": "SNS 담당", "Community manager adjoint": "SNS 담당 보조",
     "Graphiste": "그래픽 디자인", "Graphiste adjoint": "그래픽 디자인 보조", "Graphiste adjointe": "그래픽 디자인 보조",
-    "Agent volant": "다방면 지원", "Agent volante": "다방면 지원", "Assistant ventes": "판매 보조",
+    "Agent volant": "다방면 지원", "Agent volante": "다방면 지원", "Assistant ventes": "판매 보조", "Assistante ventes": "판매 보조",
   },
 };
