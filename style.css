@@ -118,8 +118,17 @@ h1, h2, h3 { font-family: var(--titre); font-weight: 400; line-height: 1.05; mar
   padding: clamp(2rem, 6vw, 5rem) clamp(1rem, 4vw, 3rem);
   background: var(--jaune); border-bottom: var(--bord);
 }
-.sur-titre { display: inline-block; margin: 0 0 1rem; padding: .3rem .8rem; background: #fff; border: var(--bord); border-radius: 999px; font-size: .85rem; }
-.heros h1 { font-size: clamp(2.3rem, 5.5vw, 4.6rem); line-height: 1.2; }
+.sur-titre {
+  display: inline-flex; align-items: center; gap: .55rem; margin: 0 0 1.2rem;
+  padding: .3rem 1rem .3rem .3rem; font-size: .9rem; font-weight: 600;
+  background: #fff; border: var(--bord); border-radius: 999px; box-shadow: 3px 3px 0 var(--encre);
+  transform: rotate(-1.5deg);
+}
+.sur-titre-icone { display: grid; place-items: center; width: 1.9rem; height: 1.9rem; background: var(--rose); border: 2px solid var(--encre); border-radius: 50%; }
+.sur-titre-icone svg { width: 1.2rem; height: 1.2rem; }
+.heros h1 { font-size: clamp(2.2rem, 4.3vw, 4.4rem); line-height: 1.2; }
+/* « à prix étudiant ! » reste sur une seule ligne (sauf sur téléphone) */
+.heros h1 .ensemble { white-space: nowrap; }
 .heros-intro { max-width: 33rem; font-size: 1.12rem; font-weight: 600; line-height: 1.55; color: var(--encre); margin: 1.3rem 0 1.9rem; }
 .heros-boutons { display: flex; flex-wrap: wrap; gap: 1rem; }
 .bouton-heros {
@@ -544,6 +553,7 @@ body.bloque .langues { display: none; }
   .tuile-objet { width: 42%; right: -8%; bottom: -6%; opacity: .95; }
   .tuile-nb { padding-left: .6rem; font-size: .75rem; }
   .etapes, .infos { grid-template-columns: 1fr; }
+  .heros h1 .ensemble { white-space: normal; }
   .fiche { grid-template-columns: 1fr; align-content: start; }
   .fiche-visuel { position: relative; height: 52vh; border-right: 0; border-bottom: var(--bord); }
   .fiche-fermer { top: .7rem; right: .7rem; }
