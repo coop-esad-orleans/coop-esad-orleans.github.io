@@ -6,7 +6,7 @@
   <title>La COOP · matériel d'art de l'ESAD Orléans</title>
   <meta name="description" content="La COOP, l'association étudiante de l'ESAD Orléans : du matériel d'art à petit prix, en vente directement à l'école.">
   <link rel="icon" href="images/logo.png">
-  <link rel="stylesheet" href="style.css?v=202612050113">
+  <link rel="stylesheet" href="style.css?v=202612050121">
 </head>
 <body>
 
@@ -227,6 +227,31 @@
     </div>
   </aside>
 
+  <!-- Fiche produit : volet qui monte du bas et recouvre la page -->
+  <div class="fiche" id="fiche" role="dialog" aria-modal="true" aria-labelledby="fiche-nom" aria-hidden="true">
+    <button class="fiche-fermer" id="fiche-fermer" aria-label="Fermer la fiche" data-t-aria="fermerFiche">×</button>
+    <div class="fiche-visuel" id="fiche-visuel"></div>
+    <div class="fiche-infos">
+      <p class="produit-rayon" id="fiche-rayon"></p>
+      <h2 id="fiche-nom"></h2>
+      <p class="fiche-detail" id="fiche-detail"></p>
+      <p class="fiche-prix" id="fiche-prix"></p>
+      <p class="fiche-stock" id="fiche-stock"></p>
+      <h3 data-t="description">Description</h3>
+      <p class="fiche-description" id="fiche-description"></p>
+      <div class="fiche-teintes" id="fiche-teintes"></div>
+      <div class="fiche-achat">
+        <div class="quantite fiche-quantite" aria-label="Quantité" data-t-aria="quantite">
+          <button id="fiche-moins" aria-label="Retirer un" data-t-aria="retirerUn">−</button>
+          <span id="fiche-qte">1</span>
+          <button id="fiche-plus" aria-label="Ajouter un" data-t-aria="ajouterUn">+</button>
+        </div>
+        <button class="bouton bouton-plein" id="fiche-ajouter" data-t="ajouter">Ajouter au panier</button>
+      </div>
+      <p class="note" data-t="retrait">Paiement et retrait à la COOP pendant les permanences.</p>
+    </div>
+  </div>
+
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <!-- Bulle de langue -->
@@ -238,9 +263,9 @@
     </button>
   </div>
 
-  <script src="produits.js?v=202612050113"></script>
-  <script src="membres.js?v=202612050113"></script>
-  <script src="traductions.js?v=202612050113"></script>
-  <script src="app.js?v=202612050113"></script>
+  <script src="produits.js?v=202612050121"></script>
+  <script src="membres.js?v=202612050121"></script>
+  <script src="traductions.js?v=202612050121"></script>
+  <script src="app.js?v=202612050121"></script>
 </body>
 </html>

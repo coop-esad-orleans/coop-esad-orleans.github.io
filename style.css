@@ -343,6 +343,62 @@ select { font: inherit; padding: .5rem .8rem; border: var(--bord); border-radius
 .pied .note { color: #bdb5b0; }
 .pied-logo { width: 64px; }
 
+/* ----- Fiche produit (volet plein écran) ----- */
+.produit { cursor: pointer; }
+.produit:focus-visible { outline: 3px solid var(--rose); outline-offset: 3px; }
+.fiche {
+  position: fixed; inset: 0; z-index: 42;
+  display: grid; grid-template-columns: 1fr 1fr;
+  background: var(--papier); overflow-y: auto;
+  transform: translateY(100%); visibility: hidden;
+  transition: transform .5s cubic-bezier(.2, .8, .2, 1), visibility 0s linear .5s;
+}
+.fiche.ouverte { transform: none; visibility: visible; transition: transform .5s cubic-bezier(.2, .8, .2, 1), visibility 0s; }
+.fiche-fermer {
+  position: fixed; top: 1rem; right: 1rem; z-index: 2;
+  width: 3rem; height: 3rem; font-size: 1.8rem; line-height: 1;
+  background: #fff; border: var(--bord); border-radius: 50%; box-shadow: 3px 3px 0 var(--encre);
+  transition: transform .15s;
+}
+.fiche-fermer:hover { transform: rotate(90deg); background: var(--jaune); }
+/* Moitié gauche : le produit en grand */
+.fiche-visuel {
+  position: sticky; top: 0; height: 100vh;
+  display: grid; place-items: center; padding: clamp(2rem, 6vw, 5rem);
+  background: #f6efe2; border-right: var(--bord);
+  background-image: radial-gradient(circle at 50% 55%, color-mix(in srgb, var(--fond-rayon, var(--rose)) 35%, transparent) 0 38%, transparent 38.5%);
+}
+.fiche-visuel svg { width: min(70%, 460px); filter: drop-shadow(8px 8px 0 rgb(29 26 26 / .15)); }
+.fiche-visuel img { width: 100%; max-height: 80vh; object-fit: contain; }
+.fiche.ouverte .fiche-visuel svg, .fiche.ouverte .fiche-visuel img { animation: fiche-objet .7s .15s cubic-bezier(.2, .8, .2, 1) both; }
+@keyframes fiche-objet { from { opacity: 0; transform: translateY(30px) rotate(-6deg) scale(.92); } }
+/* Moitié droite : les infos */
+.fiche-infos { display: flex; flex-direction: column; gap: .9rem; padding: clamp(2.5rem, 6vw, 5.5rem) clamp(1.5rem, 5vw, 4.5rem); }
+.fiche-infos h2 { font-size: clamp(2rem, 4vw, 3.2rem); }
+.fiche-infos h3 { margin-top: .6rem; font-size: 1.1rem; }
+.fiche-detail { margin: 0; font-weight: 200; font-size: 1.05rem; }
+.fiche-prix { margin: 0; font-family: var(--titre); font-size: 2.4rem; }
+.fiche-stock {
+  align-self: flex-start; margin: 0; display: flex; align-items: center; gap: .5rem;
+  padding: .45rem .9rem; font-size: .95rem; border: var(--bord); border-radius: 999px; background: #fff;
+}
+.fiche-stock::before { content: ""; width: .7rem; height: .7rem; border-radius: 50%; background: currentColor; }
+.fiche-stock.stock-ok { color: var(--vert); }
+.fiche-stock.stock-peu { color: #b56f00; }
+.fiche-stock.stock-rupture { color: var(--rouge); }
+.fiche-description { margin: 0; max-width: 36rem; font-weight: 200; font-size: 1.08rem; line-height: 1.6; }
+.fiche-label { margin: .4rem 0 .5rem; font-size: .95rem; }
+.fiche-teintes .teinte { width: 2rem; height: 2rem; }
+.fiche-teintes .teinte-texte { padding: .35rem .8rem; font-size: .9rem; }
+.fiche-achat { display: flex; flex-wrap: wrap; align-items: center; gap: .8rem; margin-top: .8rem; }
+.fiche-quantite { padding: .3rem .5rem; gap: .9rem; font-size: 1.1rem; }
+.fiche-quantite button { width: 2rem; height: 2rem; font-size: 1.3rem; }
+.fiche-quantite button:disabled { opacity: .3; cursor: default; }
+#fiche-ajouter { padding: .95rem 1.8rem; font-size: 1.05rem; }
+
+/* La bulle de langue s'efface quand la fiche ou le panier recouvre la page */
+body.bloque .langues { display: none; }
+
 /* ----- Panier (tiroir) ----- */
 .voile { position: fixed; inset: 0; z-index: 40; background: rgb(29 26 26 / .45); }
 .panier {
@@ -403,6 +459,10 @@ select { font: inherit; padding: .5rem .8rem; border: var(--bord); border-radius
   .tuiles { grid-template-columns: 1fr 1fr; }
   .tuile { min-height: 130px; }
   .etapes, .infos { grid-template-columns: 1fr; }
+  .fiche { grid-template-columns: 1fr; align-content: start; }
+  .fiche-visuel { position: relative; height: 52vh; border-right: 0; border-bottom: var(--bord); }
+  .fiche-fermer { top: .7rem; right: .7rem; }
+  .fiche-infos { padding: 1.6rem 1.2rem 3rem; }
   .equipe-grille { grid-template-columns: repeat(2, 1fr); gap: 1.2rem .9rem; }
   .insta-qr, .insta-scan { display: none; }
   .infos-insta { align-items: flex-start; }

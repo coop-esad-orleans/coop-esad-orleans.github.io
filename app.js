@@ -165,7 +165,7 @@ function carte(p) {
       <p class="teinte-nom">${nomTeinte(p.couleurs[i].nom)}</p>`
     : "";
   const rupture = p.stock === "rupture";
-  return `<article class="produit" data-id="${p.id}">
+  return `<article class="produit" data-id="${p.id}" tabindex="0" aria-label="${nomProduit(p)}">
     <div class="produit-visuel">
       ${p.badge ? `<span class="badge">${nomBadge(p.badge)}</span>` : ""}
       ${image}
@@ -209,7 +209,15 @@ $("#grille").addEventListener("click", (e) => {
     const couleur = produit.couleurs ? produit.couleurs[choixCouleur[produit.id] || 0].nom : null;
     ajouterAuPanier(produit.id, couleur);
     montrerToast(T("ajoute", `${nomProduit(produit)}${couleur ? " · " + nomTeinte(couleur) : ""}`));
+    return;
   }
+  // Partout ailleurs sur la carte : on ouvre la fiche produit
+  ouvrirFiche(produit.id, fiche);
+});
+// Au clavier : Entrée sur une carte ouvre aussi la fiche
+$("#grille").addEventListener("keydown", (e) => {
+  if (e.key !== "Enter" || !e.target.matches(".produit")) return;
+  ouvrirFiche(e.target.dataset.id, e.target);
 });
 
 /* ---------------------------------------------------------
@@ -428,6 +436,7 @@ function appliquerLangue(l) {
     b.setAttribute("aria-checked", String(b.dataset.langue === l))
   );
   afficherEquipe();
+  if (ficheOuverte) remplirFiche();
   afficherRayons();
   choisirCategorie(etat.categorie);
   afficherPanier();
@@ -486,3 +495,88 @@ function afficherEquipe() {
     </li>`;
   }).join("");
 }
+
+/* ---------------------------------------------------------
+   Fiche produit : volet plein écran qui monte du bas
+   --------------------------------------------------------- */
+var ficheOuverte = null;      // id du produit affiché
+var ficheQuantite = 1;
+var ficheDeclencheur = null;  // carte cliquée, pour y revenir à la fermeture
+
+function ouvrirFiche(id, declencheur) {
+  ficheOuverte = id;
+  ficheQuantite = 1;
+  ficheDeclencheur = declencheur || null;
+  remplirFiche();
+  const fiche = $("#fiche");
+  fiche.setAttribute("aria-hidden", "false");
+  fiche.scrollTop = 0;
+  requestAnimationFrame(() => fiche.classList.add("ouverte"));
+  document.body.classList.add("bloque");
+  setTimeout(() => $("#fiche-fermer").focus(), 350);
+}
+
+function fermerFiche() {
+  if (!ficheOuverte) return;
+  const fiche = $("#fiche");
+  fiche.classList.remove("ouverte");
+  fiche.setAttribute("aria-hidden", "true");
+  document.body.classList.remove("bloque");
+  ficheOuverte = null;
+  if (ficheDeclencheur && document.contains(ficheDeclencheur)) ficheDeclencheur.focus();
+}
+
+const STOCKS_LONGS = { ok: "stockOkLong", peu: "stockPeuLong", rupture: "stockRuptureLong" };
+
+function remplirFiche() {
+  const p = PRODUITS.find((x) => x.id === ficheOuverte);
+  const cat = CATEGORIES.find((c) => c.id === p.categorie);
+  const i = choixCouleur[p.id] || 0;
+  const couleur = p.couleurs ? p.couleurs[i].hex : p.couleurFixe || "#e95a93";
+
+  $("#fiche-visuel").innerHTML = p.image ? `<img src="${p.image}" alt="${nomProduit(p)}">` : visuel(p.visuel, couleur);
+  $("#fiche-visuel").style.setProperty("--fond-rayon", cat.couleur);
+  $("#fiche-rayon").textContent = nomCategorie(cat);
+  $("#fiche-nom").textContent = nomProduit(p);
+  $("#fiche-detail").textContent = detailProduit(p);
+  $("#fiche-prix").textContent = euros(p.prix);
+  $("#fiche-stock").textContent = T(STOCKS_LONGS[p.stock]);
+  $("#fiche-stock").className = "fiche-stock stock-" + p.stock;
+  $("#fiche-description").textContent = DESCRIPTIONS_TRAD[langue]?.[p.id] || p.description || "";
+
+  $("#fiche-teintes").innerHTML = p.couleurs
+    ? `<p class="fiche-label">${T("teinte")} : <strong>${nomTeinte(p.couleurs[i].nom)}</strong></p>
+       <div class="teintes ${p.choixTexte ? "teintes-texte" : ""}" role="group" aria-label="${T("teinteAria")}">
+       ${p.couleurs.map((c, j) => p.choixTexte
+          ? `<button class="teinte-texte ${j === i ? "choisie" : ""}" data-teinte="${j}">${nomTeinte(c.nom)}</button>`
+          : `<button class="teinte ${j === i ? "choisie" : ""}" data-teinte="${j}" style="--teinte:${c.hex}" title="${nomTeinte(c.nom)}" aria-label="${nomTeinte(c.nom)}"></button>`
+        ).join("")}</div>`
+    : "";
+
+  const rupture = p.stock === "rupture";
+  $("#fiche-qte").textContent = ficheQuantite;
+  $("#fiche-ajouter").disabled = rupture;
+  $("#fiche-ajouter").textContent = rupture ? T("indisponible") : T("ajouter");
+  $("#fiche-moins").disabled = rupture || ficheQuantite <= 1;
+  $("#fiche-plus").disabled = rupture;
+}
+
+$("#fiche-teintes").addEventListener("click", (e) => {
+  const b = e.target.closest("[data-teinte]");
+  if (!b) return;
+  choixCouleur[ficheOuverte] = Number(b.dataset.teinte);
+  remplirFiche();
+  afficherProduits(); // la carte du catalogue suit la teinte choisie
+});
+$("#fiche-moins").addEventListener("click", () => { ficheQuantite = Math.max(1, ficheQuantite - 1); remplirFiche(); });
+$("#fiche-plus").addEventListener("click", () => { ficheQuantite++; remplirFiche(); });
+$("#fiche-ajouter").addEventListener("click", () => {
+  const p = PRODUITS.find((x) => x.id === ficheOuverte);
+  const couleur = p.couleurs ? p.couleurs[choixCouleur[p.id] || 0].nom : null;
+  for (let k = 0; k < ficheQuantite; k++) ajouterAuPanier(p.id, couleur);
+  montrerToast(T("ajoute", `${ficheQuantite > 1 ? ficheQuantite + " × " : ""}${nomProduit(p)}${couleur ? " · " + nomTeinte(couleur) : ""}`));
+  ficheQuantite = 1;
+  remplirFiche();
+});
+$("#fiche-fermer").addEventListener("click", fermerFiche);
+document.addEventListener("keydown", (e) => { if (e.key === "Escape") fermerFiche(); });
