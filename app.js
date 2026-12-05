@@ -306,17 +306,31 @@ function afficherPanier() {
       </div>`;
     }).join("");
   }
-  $("#total").textContent = euros(totalArticles() + (typeof ajoutCarte !== "undefined" && ajoutCarte ? PRIX_CARTE : 0));
+  $("#total").textContent = euros(totalPanier());
   $("#reserver").disabled = !panier.length;
   $("#carte-case").classList.toggle("cochee", ajoutCarte);
+  $("#carte-statut").hidden = !ajoutCarte;
+  document.querySelectorAll("#carte-statut [data-statut]").forEach((b) =>
+    b.setAttribute("aria-checked", String(b.dataset.statut === statutCarte))
+  );
 }
 
 // Carte adhérent·e : 2,50 € une seule fois, ajoutée si l'étudiant·e ne l'a pas encore
-const PRIX_CARTE = 2.5;
+// 2,50 € pour les étudiant·es, 5 € pour les enseignant·es
+var PRIX_CARTE = { etudiant: 2.5, prof: 5 };
 var ajoutCarte = localStorage.getItem("la-coop-carte") === "oui";
+var statutCarte = localStorage.getItem("la-coop-carte-statut") === "prof" ? "prof" : "etudiant";
 const totalArticles = () =>
   panier.reduce((s, l) => s + PRODUITS.find((p) => p.id === l.id).prix * l.quantite, 0);
-const totalPanier = () => totalArticles() + (ajoutCarte ? PRIX_CARTE : 0);
+function totalPanier() { return totalArticles() + (ajoutCarte ? PRIX_CARTE[statutCarte] : 0); }
+
+$("#carte-statut").addEventListener("click", (e) => {
+  const b = e.target.closest("[data-statut]");
+  if (!b) return;
+  statutCarte = b.dataset.statut;
+  localStorage.setItem("la-coop-carte-statut", statutCarte);
+  afficherPanier();
+});
 
 $("#ajout-carte").checked = ajoutCarte;
 $("#ajout-carte").addEventListener("change", (e) => {
@@ -351,7 +365,7 @@ $("#reserver").addEventListener("click", () => {
     "Bonjour la COOP,",
     "",
     "Je voudrais réserver :",
-    ...(ajoutCarte ? [`- Carte adhérent·e (je ne l'ai pas encore) : ${euros(PRIX_CARTE)}`] : []),
+    ...(ajoutCarte ? [`- Carte adhérent·e ${statutCarte === "prof" ? "enseignant·e" : "étudiant·e"} (je ne l'ai pas encore) : ${euros(PRIX_CARTE[statutCarte])}`] : []),
     ...lignes,
     "",
     `Total : ${euros(totalPanier())}`,

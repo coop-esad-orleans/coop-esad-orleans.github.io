@@ -434,13 +434,25 @@ select { font: inherit; padding: .5rem .8rem; border: var(--bord); border-radius
   border: 2.5px solid var(--rose-fonce); border-radius: 8px; transform: rotate(-12deg);
 }
 /* L'étiquette de prix */
+.carte-prix-groupe { display: flex; flex-wrap: wrap; justify-content: center; gap: .8rem; }
 .carte-prix {
   display: inline-flex; align-items: baseline; gap: .6rem; margin: 0; padding: .55rem 1.2rem;
   background: var(--jaune); border: var(--bord); border-radius: 999px; box-shadow: 4px 4px 0 var(--encre);
   transform: rotate(2deg);
 }
 .carte-prix strong { font-family: var(--titre); font-weight: 400; font-size: 2rem; line-height: 1; }
-.carte-prix span { font-weight: 600; }
+.carte-prix > span { display: flex; flex-direction: column; line-height: 1.15; font-weight: 600; font-size: .85rem; }
+.carte-prix b { font-size: .95rem; }
+.carte-prix-prof { background: #fff; transform: rotate(-2deg); }
+.carte-prix-prof strong { font-size: 1.6rem; }
+/* Encadré enseignant·es */
+.carte-profs {
+  display: flex; align-items: center; gap: .7rem; margin: 1.3rem 0 0; padding: .75rem .95rem; max-width: 32rem;
+  font-weight: 600; font-size: .95rem; line-height: 1.45; background: #fff; border: var(--bord); border-radius: 14px; box-shadow: 4px 4px 0 var(--encre);
+}
+.carte-profs strong { color: var(--rose-fonce); }
+.carte-profs-icone { flex: none; display: grid; place-items: center; width: 2.4rem; height: 2.4rem; background: var(--rose); border: 2px solid var(--encre); border-radius: 50%; }
+.carte-profs-icone svg { width: 1.5rem; height: 1.5rem; }
 
 /* Rappel sous les boutons de l'accueil */
 .heros-carte {
@@ -454,13 +466,21 @@ select { font: inherit; padding: .5rem .8rem; border: var(--bord); border-radius
 
 /* Case « carte adhérent·e » dans le panier */
 .carte-case {
-  display: flex; align-items: flex-start; gap: .6rem; padding: .65rem .8rem; cursor: pointer;
+  display: flex; flex-direction: column; gap: .55rem; padding: .65rem .8rem;
   font-size: .9rem; font-weight: 600; background: #fff; border: 2px dashed var(--rose-fonce); border-radius: 12px;
 }
+.carte-case-ligne { display: flex; align-items: flex-start; gap: .6rem; cursor: pointer; }
 .carte-case input { margin-top: .15rem; width: 1.1rem; height: 1.1rem; accent-color: var(--rose); flex: none; }
 .carte-case strong { color: var(--rose-fonce); white-space: nowrap; }
 .carte-case small { display: block; margin-top: .1rem; font-weight: 200; color: var(--gris); }
 .carte-case.cochee { border-style: solid; background: #fde9f1; }
+.carte-statut { display: flex; gap: .4rem; padding-left: 1.7rem; }
+.carte-statut[hidden] { display: none; }
+.carte-statut button { flex: 1; padding: .4rem .5rem; font-size: .82rem; font-weight: 600; background: #fff; border: 2px solid var(--encre); border-radius: 999px; }
+.carte-statut button strong { color: var(--rose-fonce); }
+.carte-statut button[aria-checked="true"] { background: var(--encre); color: #fff; }
+.carte-statut button[aria-checked="true"] strong { color: var(--jaune); }
+.nom-aide { margin: -.35rem 0 0; font-size: .78rem; font-weight: 200; color: var(--gris); }
 
 /* Boîte à idées */
 .idees {
