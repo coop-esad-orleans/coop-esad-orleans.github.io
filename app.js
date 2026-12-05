@@ -93,6 +93,15 @@ function visuel(type, c) {
 /* ---------------------------------------------------------
    Rayons : menu + tuiles
    --------------------------------------------------------- */
+// Objet dessiné dans chaque tuile de rayon : [forme, couleur]
+const OBJETS_RAYONS = {
+  peinture: ["tube", "#efc95b"],
+  dessin: ["crayon", "#e95a93"],
+  papiers: ["carnet", "#e95a93"],
+  maquette: ["plaque", "#efc95b"],
+  outils: ["cutter", "#efc95b"],
+};
+
 function afficherRayons() {
   const boutons = [{ id: "tout", nom: T("toutVoir") }, ...CATEGORIES]
     .map((c) => `<button data-categorie="${c.id}">${c.id === "tout" ? c.nom : nomCategorie(c)}</button>`).join("");
@@ -100,10 +109,12 @@ function afficherRayons() {
 
   $("#tuiles").innerHTML = CATEGORIES.map((c) => {
     const nb = PRODUITS.filter((p) => p.categorie === c.id).length;
-    return `<button class="tuile" data-categorie="${c.id}" style="--fond:${c.couleur}">
+    const [forme, teinte] = OBJETS_RAYONS[c.id] || ["papier", "#fff"];
+    return `<button class="tuile tuile-${c.id}" data-categorie="${c.id}" style="--fond:${c.couleur}">
       <span class="tuile-nom">${nomCategorie(c)}</span>
       <span class="tuile-accroche">${accrocheCategorie(c)}</span>
-      <span class="tuile-nb">${T("tuileNb", nb)}</span>
+      <span class="tuile-nb">${T("nbProduits", nb)}<span class="tuile-fleche" aria-hidden="true">→</span></span>
+      <span class="tuile-objet" aria-hidden="true">${visuel(forme, teinte)}</span>
     </button>`;
   }).join("");
 

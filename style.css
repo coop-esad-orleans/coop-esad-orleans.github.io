@@ -170,18 +170,40 @@ h1, h2, h3 { font-family: var(--titre); font-weight: 400; line-height: 1.05; mar
 .section-tete h2 { font-size: clamp(1.7rem, 3.5vw, 2.6rem); }
 
 /* Tuiles de rayons */
-.tuiles { display: grid; grid-template-columns: repeat(5, 1fr); gap: 1rem; }
+.tuiles { display: grid; grid-template-columns: repeat(5, 1fr); gap: 1.1rem; }
 .tuile {
-  display: flex; flex-direction: column; justify-content: space-between; gap: .4rem; min-height: 170px;
-  padding: 1.1rem; text-align: left; border: var(--bord); border-radius: 18px; box-shadow: var(--ombre);
+  position: relative; overflow: hidden;
+  display: flex; flex-direction: column; align-items: flex-start; gap: .45rem; min-height: 215px;
+  padding: 1.2rem 1.2rem 1.1rem; text-align: left; border: var(--bord); border-radius: 20px; box-shadow: var(--ombre);
   background: var(--fond); color: var(--encre);
-  transition: transform .12s, box-shadow .12s;
+  transition: transform .15s, box-shadow .15s;
 }
-.tuile:hover { transform: translate(-3px, -3px) rotate(-1deg); box-shadow: 7px 7px 0 var(--encre); }
-.tuile[style*="#1d1a1a"], .tuile[style*="#2f5bd3"] { color: #fff; }
-.tuile-nom { font-family: var(--titre); font-size: 1.5rem; }
-.tuile-accroche { font-weight: 200; }
-.tuile-nb { font-size: .85rem; }
+.tuile:hover { transform: translate(-3px, -3px); box-shadow: 7px 7px 0 var(--encre); }
+.tuile:focus-visible { outline: 3px solid var(--rose); outline-offset: 3px; }
+.tuile-dessin, .tuile-outils { color: #fff; }
+.tuile-nom { position: relative; z-index: 1; font-family: var(--titre); font-size: clamp(1.35rem, 1.9vw, 1.7rem); line-height: 1.1; }
+.tuile-accroche { position: relative; z-index: 1; max-width: 68%; font-weight: 600; font-size: .88rem; line-height: 1.35; opacity: .85; }
+/* Étiquette « 4 produits → » en bas */
+.tuile-nb {
+  position: relative; z-index: 1; margin-top: auto;
+  display: inline-flex; align-items: center; gap: .45rem;
+  padding: .3rem .35rem .3rem .8rem; font-size: .8rem; font-weight: 600;
+  color: var(--encre); background: #fff; border: 2px solid var(--encre); border-radius: 999px;
+}
+.tuile-fleche {
+  display: grid; place-items: center; width: 1.5rem; height: 1.5rem;
+  color: #fff; background: var(--encre); border-radius: 50%; transition: transform .2s;
+}
+.tuile:hover .tuile-fleche { transform: translateX(3px); }
+/* Grand objet dessiné qui dépasse du coin */
+.tuile-objet {
+  position: absolute; right: -14%; bottom: -12%; width: 62%;
+  transform: rotate(-8deg); transition: transform .35s cubic-bezier(.2, .8, .2, 1);
+  filter: drop-shadow(4px 4px 0 rgb(29 26 26 / .18));
+}
+.tuile-objet svg { width: 100%; }
+.tuile:hover .tuile-objet { transform: rotate(4deg) translate(-6px, -8px) scale(1.06); }
+.tuile-dessin .tuile-objet svg *[stroke="#1d1a1a"], .tuile-outils .tuile-objet svg *[stroke="#1d1a1a"] { stroke: #1d1a1a; }
 
 /* Outils du catalogue */
 .outils-catalogue { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem; }
@@ -225,7 +247,7 @@ select { font: inherit; padding: .5rem .8rem; border: var(--bord); border-radius
 .vide { text-align: center; padding: 3rem 1rem; font-size: 1.1rem; }
 
 /* Comment ça marche */
-.etapes-section .section-tete { justify-content: center; text-align: center; }
+.etapes-section .section-tete, .section-rayons .section-tete { justify-content: center; text-align: center; }
 .etapes-section { background: var(--rose); border-top: var(--bord); border-bottom: var(--bord); }
 .etapes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2.6rem; max-width: 1160px; margin: 0 auto; padding: 0; list-style: none; counter-reset: etape; }
 .etape {
@@ -476,7 +498,10 @@ body.bloque .langues { display: none; }
   .atout-icone { width: 44px; height: 44px; }
   .atout-icone svg { width: 26px; height: 26px; }
   .tuiles { grid-template-columns: 1fr 1fr; }
-  .tuile { min-height: 130px; }
+  .tuile { min-height: 175px; padding: 1rem .9rem .9rem; }
+  .tuile-accroche { max-width: 100%; font-size: .8rem; }
+  .tuile-objet { width: 42%; right: -8%; bottom: -6%; opacity: .95; }
+  .tuile-nb { padding-left: .6rem; font-size: .75rem; }
   .etapes, .infos { grid-template-columns: 1fr; }
   .fiche { grid-template-columns: 1fr; align-content: start; }
   .fiche-visuel { position: relative; height: 52vh; border-right: 0; border-bottom: var(--bord); }
