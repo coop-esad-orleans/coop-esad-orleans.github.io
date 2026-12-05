@@ -135,17 +135,16 @@ h1, h2, h3 { font-family: var(--titre); font-weight: 400; line-height: 1.05; mar
 }
 .sticker {
   position: absolute; z-index: 3; left: -3%; bottom: -5%;
-  display: grid; place-items: center; width: 8.6rem; height: 8.6rem;
-  transform: rotate(-12deg); filter: drop-shadow(4px 4px 0 var(--encre));
+  display: grid; place-items: center; width: 9.8rem; height: 9.8rem;
+  transform: rotate(-7deg); filter: drop-shadow(4px 4px 0 var(--encre));
   transition: transform .3s cubic-bezier(.2, .8, .2, 1);
 }
-.heros-visuel:hover .sticker { transform: rotate(-4deg) scale(1.06); }
+.heros-visuel:hover .sticker { transform: rotate(0deg) scale(1.06); }
 .sticker-forme { position: absolute; inset: 0; width: 100%; height: 100%; animation: sticker-tourne 24s linear infinite; }
 @keyframes sticker-tourne { to { transform: rotate(360deg); } }
 .sticker-texte {
   position: relative; text-align: center;
-  font-family: var(--titre); font-size: .86rem; line-height: 1.05; letter-spacing: .01em; color: #fff;
-  text-shadow: 1.5px 1.5px 0 var(--encre);
+  font-family: var(--titre); font-size: 1.05rem; line-height: 1.1; letter-spacing: 0; color: #fff;
 }
 
 /* ----- Atouts ----- */
@@ -496,8 +495,9 @@ body.bloque .langues { display: none; }
   .statut { display: none; }
   .heros { grid-template-columns: 1fr; }
   .heros-visuel { max-width: 320px; grid-row: 1; }
-  .sticker { left: -5%; top: -4%; bottom: auto; width: 6.2rem; height: 6.2rem; }
-  .sticker-texte { font-size: .62rem; }
+  .sticker { left: -6%; top: -5%; bottom: auto; width: 7.6rem; height: 7.6rem; }
+  .sticker-texte { font-size: .8rem; }
+  .sticker-forme circle { display: none; }
   .langues { left: .8rem; bottom: .8rem; }
   .langues-bulle { padding: .65rem 1rem .65rem .8rem; font-size: .95rem; }
   .atouts { grid-template-columns: 1fr 1fr; }
