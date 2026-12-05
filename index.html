@@ -6,7 +6,7 @@
   <title>La COOP · matériel d'art de l'ESAD Orléans</title>
   <meta name="description" content="La COOP, l'association étudiante de l'ESAD Orléans : du matériel d'art à petit prix, en vente directement à l'école.">
   <link rel="icon" href="images/logo.png">
-  <link rel="stylesheet" href="style.css?v=202612050211">
+  <link rel="stylesheet" href="style.css?v=202612050223">
 </head>
 <body>
 
@@ -207,6 +207,22 @@
       </div>
     </section>
 
+    <!-- Boîte à idées : messages anonymes envoyés à la COOP -->
+    <section class="section idees" id="idees">
+      <button class="idees-boite" id="idees-ouvrir-image" aria-label="Ouvrir la boîte à idées" data-t-aria="ideesBoiteAria">
+        <img src="images/boite-a-idees.jpg" alt="" width="720" height="720">
+      </button>
+      <div class="idees-texte">
+        <h2 data-t="ideesTitre">Boîte à idées</h2>
+        <p class="idees-intro" data-t="ideesIntro">Une idée, une suggestion, une question ? Glisse-la dans notre boîte, comme celle à côté du local. C'est anonyme.</p>
+        <ul class="idees-sujets" id="idees-sujets-apercu" aria-hidden="true"></ul>
+        <button class="bouton-heros bouton-heros-plein" id="idees-ouvrir">
+          <span data-t="ideesBouton">Écrire une idée</span>
+          <span class="bh-icone" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 20l4-1 11-11-3-3L5 16z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/><path d="M14 7l3 3" stroke="currentColor" stroke-width="2.4"/></svg></span>
+        </button>
+      </div>
+    </section>
+
     <!-- L'équipe : les bénévoles de la COOP (liste dans membres.js) -->
     <section class="section equipe" id="equipe">
       <div class="section-tete">
@@ -273,6 +289,37 @@
     </div>
   </div>
 
+  <!-- Fenêtre de la boîte à idées -->
+  <div class="voile voile-idees" id="voile-idees" hidden></div>
+  <div class="fenetre-idees" id="fenetre-idees" role="dialog" aria-modal="true" aria-labelledby="idees-fenetre-titre" hidden>
+    <button class="fermer fenetre-fermer" id="idees-fermer" aria-label="Fermer" data-t-aria="fermerFiche">×</button>
+    <form id="form-idees" novalidate>
+      <div class="idees-etat" id="idees-formulaire">
+        <h2 id="idees-fenetre-titre" data-t="ideesTitre">Boîte à idées</h2>
+        <p class="idees-label" data-t="ideesEtape1">1. Ton message concerne…</p>
+        <div class="idees-choix" id="idees-choix" role="radiogroup"></div>
+        <p class="idees-anonyme">
+          <span class="idees-anonyme-icone" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="10" rx="2" fill="#fff" stroke="#1d1a1a" stroke-width="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3" fill="none" stroke="#1d1a1a" stroke-width="2"/></svg></span>
+          <span data-t="ideesAnonyme">Ton message est anonyme : la COOP ne peut pas savoir qui l'a écrit. Merci de rester respectueux·se et courtois·e.</span>
+        </p>
+        <label class="idees-label" for="idees-message" data-t="ideesEtape2">2. Écris ton message</label>
+        <textarea id="idees-message" maxlength="1000" rows="5" placeholder="Ton idée, ta suggestion ou ta question…" data-t-placeholder="ideesPh" disabled></textarea>
+        <p class="idees-compteur" id="idees-compteur">0 / 1000</p>
+        <!-- Piège à robots : invisible pour les humains -->
+        <input type="text" name="_honey" id="idees-pot" tabindex="-1" autocomplete="off" aria-hidden="true" class="idees-pot">
+        <label class="case idees-accord"><input type="checkbox" id="idees-accord"> <span data-t="ideesAccord">J'ai compris : je reste respectueux·se et courtois·e.</span></label>
+        <p class="idees-erreur" id="idees-erreur" role="alert" hidden></p>
+        <button class="bouton bouton-plein bouton-large" id="idees-envoyer" type="submit" data-t="ideesEnvoyer">Glisser dans la boîte</button>
+      </div>
+      <div class="idees-etat idees-merci" id="idees-merci" hidden>
+        <img src="images/boite-a-idees.jpg" alt="" class="idees-merci-boite">
+        <p class="idees-merci-titre" data-t="ideesMerci">Merci ! Ton idée est dans la boîte.</p>
+        <p data-t="ideesMerciSous">La COOP la lira très bientôt.</p>
+        <button class="bouton bouton-contour" id="idees-autre" type="button" data-t="ideesAutre">Écrire une autre idée</button>
+      </div>
+    </form>
+  </div>
+
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <!-- Bulle de langue -->
@@ -284,9 +331,9 @@
     </button>
   </div>
 
-  <script src="produits.js?v=202612050211"></script>
-  <script src="membres.js?v=202612050211"></script>
-  <script src="traductions.js?v=202612050211"></script>
-  <script src="app.js?v=202612050211"></script>
+  <script src="produits.js?v=202612050223"></script>
+  <script src="membres.js?v=202612050223"></script>
+  <script src="traductions.js?v=202612050223"></script>
+  <script src="app.js?v=202612050223"></script>
 </body>
 </html>

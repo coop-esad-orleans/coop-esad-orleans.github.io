@@ -4,6 +4,9 @@
 
 /* ----- Réglages à modifier ----- */
 const REGLAGES = {
+  // Boîte à idées : les messages arrivent ici, sans nom ni adresse de l'expéditeur
+  // (transmis par le service gratuit FormSubmit, voir README)
+  emailIdees: "lacoop.commandes@gmail.com",
   // Adresse qui reçoit les réservations
   email: "lacoop.commandes@gmail.com",
   // Créneaux d'ouverture (lundi = 1 … vendredi = 5), en heures décimales
@@ -470,6 +473,7 @@ function appliquerLangue(l) {
     b.setAttribute("aria-checked", String(b.dataset.langue === l))
   );
   afficherEquipe();
+  afficherSujetsIdees();
   if (ficheOuverte) remplirFiche();
   afficherRayons();
   choisirCategorie(etat.categorie);
@@ -613,3 +617,113 @@ $("#fiche-ajouter").addEventListener("click", () => {
 });
 $("#fiche-fermer").addEventListener("click", fermerFiche);
 document.addEventListener("keydown", (e) => { if (e.key === "Escape") fermerFiche(); });
+
+/* ---------------------------------------------------------
+   Boîte à idées : message anonyme envoyé à la COOP
+   ---------------------------------------------------------
+   Le formulaire ne demande ni nom ni adresse mail. Il est
+   transmis par FormSubmit (formsubmit.co) à l'adresse de la
+   COOP : le mail reçu ne contient que le sujet et le message.
+   --------------------------------------------------------- */
+var SUJETS_IDEES = [
+  { id: "commandes", cle: "sujetCommandes", couleur: "var(--jaune)" },
+  { id: "gateaux", cle: "sujetGateaux", couleur: "var(--rose)" },
+  { id: "vie", cle: "sujetVie", couleur: "#2f5bd3" },
+  { id: "evenements", cle: "sujetEvenements", couleur: "#fff" },
+  { id: "autre", cle: "sujetAutre", couleur: "#f1ebe1" },
+];
+// Noms en français dans le mail, pour l'équipe
+var SUJETS_FR = { commandes: "Les commandes de la COOP", gateaux: "La vente de gâteaux", vie: "La vie étudiante", evenements: "Les événements", autre: "Autre chose" };
+var ideeSujet = null;
+var ideeDernierEnvoi = 0;
+
+function afficherSujetsIdees() {
+  if (!SUJETS_IDEES) return; // pas encore prêt au tout premier affichage
+  $("#idees-sujets-apercu").innerHTML = SUJETS_IDEES.map((s) => `<li style="--pastille:${s.couleur}">${T(s.cle)}</li>`).join("");
+  $("#idees-choix").innerHTML = SUJETS_IDEES.map((s) =>
+    `<button type="button" role="radio" aria-checked="${s.id === ideeSujet}" data-sujet="${s.id}" style="--pastille:${s.couleur}">${T(s.cle)}</button>`
+  ).join("");
+}
+
+function ouvrirIdees(ouvert) {
+  $("#fenetre-idees").hidden = !ouvert;
+  $("#voile-idees").hidden = !ouvert;
+  document.body.classList.toggle("bloque", ouvert);
+  if (ouvert) setTimeout(() => $("#idees-choix button").focus(), 50);
+}
+$("#idees-ouvrir").addEventListener("click", () => ouvrirIdees(true));
+$("#idees-ouvrir-image").addEventListener("click", () => ouvrirIdees(true));
+$("#idees-fermer").addEventListener("click", () => ouvrirIdees(false));
+$("#voile-idees").addEventListener("click", () => ouvrirIdees(false));
+document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !$("#fenetre-idees").hidden) ouvrirIdees(false); });
+
+// 1. Choix du sujet : le champ de texte s'ouvre ensuite
+$("#idees-choix").addEventListener("click", (e) => {
+  const b = e.target.closest("[data-sujet]");
+  if (!b) return;
+  ideeSujet = b.dataset.sujet;
+  afficherSujetsIdees();
+  $("#idees-message").disabled = false;
+  $("#idees-message").focus();
+  $("#idees-erreur").hidden = true;
+});
+$("#idees-message").addEventListener("input", (e) => {
+  $("#idees-compteur").textContent = `${e.target.value.length} / 1000`;
+});
+
+// 2. Envoi
+$("#form-idees").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const message = $("#idees-message").value.trim();
+  const erreur = $("#idees-erreur");
+  if (!ideeSujet || message.length < 3 || !$("#idees-accord").checked) {
+    erreur.textContent = T("ideesManque");
+    erreur.hidden = false;
+    return;
+  }
+  if ($("#idees-pot").value) return;                       // un robot a rempli le piège
+  if (Date.now() - ideeDernierEnvoi < 30000) return;       // pas d'envoi en rafale
+
+  const bouton = $("#idees-envoyer");
+  bouton.disabled = true;
+  bouton.textContent = T("ideesEnvoi");
+  erreur.hidden = true;
+  try {
+    const reponse = await fetch(`https://formsubmit.co/ajax/${REGLAGES.emailIdees}`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json", Accept: "application/json" },
+      body: JSON.stringify({
+        _subject: `Boîte à idées · ${SUJETS_FR[ideeSujet]}`,
+        _template: "box",
+        _captcha: "false",
+        Sujet: SUJETS_FR[ideeSujet],
+        Message: message,
+        "Langue du site": LANGUES[langue].nom,
+      }),
+    });
+    if (!reponse.ok) throw new Error(reponse.status);
+    ideeDernierEnvoi = Date.now();
+    $("#idees-formulaire").hidden = true;
+    $("#idees-merci").hidden = false;
+  } catch {
+    erreur.textContent = T("ideesErreur");
+    erreur.hidden = false;
+  } finally {
+    bouton.disabled = false;
+    bouton.textContent = T("ideesEnvoyer");
+  }
+});
+
+// Après l'envoi : on vide tout pour une nouvelle idée
+$("#idees-autre").addEventListener("click", () => {
+  ideeSujet = null;
+  $("#form-idees").reset();
+  $("#idees-message").disabled = true;
+  $("#idees-compteur").textContent = "0 / 1000";
+  afficherSujetsIdees();
+  $("#idees-merci").hidden = true;
+  $("#idees-formulaire").hidden = false;
+});
+
+// Premier affichage des sujets, maintenant que la liste existe
+afficherSujetsIdees();
