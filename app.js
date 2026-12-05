@@ -469,9 +469,11 @@ $("#tout-voir").addEventListener("click", () => {
 
 // Hauteur de l'en-tête rose : la barre des rayons se colle juste dessous
 function majHauteurEntete() {
-  document.documentElement.style.setProperty("--haut-entete", $(".entete").offsetHeight + "px");
+  const colle = getComputedStyle($(".entete")).position === "sticky";
+  document.documentElement.style.setProperty("--haut-entete", (colle ? $(".entete").offsetHeight : 0) + "px");
 }
 window.addEventListener("resize", majHauteurEntete);
+window.addEventListener("orientationchange", () => setTimeout(majHauteurEntete, 200));
 majHauteurEntete();
 
 /* Démarrage */
