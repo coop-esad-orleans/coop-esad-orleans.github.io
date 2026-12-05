@@ -306,12 +306,24 @@ function afficherPanier() {
       </div>`;
     }).join("");
   }
-  $("#total").textContent = euros(totalPanier());
+  $("#total").textContent = euros(totalArticles() + (typeof ajoutCarte !== "undefined" && ajoutCarte ? PRIX_CARTE : 0));
   $("#reserver").disabled = !panier.length;
+  $("#carte-case").classList.toggle("cochee", ajoutCarte);
 }
 
-const totalPanier = () =>
+// Carte adhérent·e : 2,50 € une seule fois, ajoutée si l'étudiant·e ne l'a pas encore
+const PRIX_CARTE = 2.5;
+var ajoutCarte = localStorage.getItem("la-coop-carte") === "oui";
+const totalArticles = () =>
   panier.reduce((s, l) => s + PRODUITS.find((p) => p.id === l.id).prix * l.quantite, 0);
+const totalPanier = () => totalArticles() + (ajoutCarte ? PRIX_CARTE : 0);
+
+$("#ajout-carte").checked = ajoutCarte;
+$("#ajout-carte").addEventListener("change", (e) => {
+  ajoutCarte = e.target.checked;
+  localStorage.setItem("la-coop-carte", ajoutCarte ? "oui" : "non");
+  afficherPanier();
+});
 
 $("#panier-lignes").addEventListener("click", (e) => {
   const bouton = e.target.closest("[data-action]");
@@ -339,6 +351,7 @@ $("#reserver").addEventListener("click", () => {
     "Bonjour la COOP,",
     "",
     "Je voudrais réserver :",
+    ...(ajoutCarte ? [`- Carte adhérent·e (je ne l'ai pas encore) : ${euros(PRIX_CARTE)}`] : []),
     ...lignes,
     "",
     `Total : ${euros(totalPanier())}`,
