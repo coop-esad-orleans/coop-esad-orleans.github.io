@@ -398,15 +398,40 @@ select { font: inherit; padding: .5rem .8rem; border: var(--bord); border-radius
 /* La carte posée comme un vrai objet */
 .carte-physique {
   position: relative; width: 100%; max-width: 440px; aspect-ratio: 85.6 / 54; overflow: hidden;
-  background: #fff; border: var(--bord); border-radius: 18px; box-shadow: 6px 6px 0 var(--encre);
+  display: flex; flex-direction: column;
+  background: #fff linear-gradient(135deg, #fff 0%, #fdfaf4 60%, #f6efe2 100%);
+  border: var(--bord); border-radius: 18px; box-shadow: 6px 6px 0 var(--encre);
   transform: rotate(-4deg); transition: transform .3s cubic-bezier(.2, .8, .2, 1);
 }
 .carte-boite:hover .carte-physique { transform: rotate(0deg) translateY(-4px); }
-.carte-physique img { width: 100%; height: 100%; object-fit: contain; padding: 4% 3%; }
+/* Reflet qui passe sur la carte au survol */
+.carte-physique::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(115deg, transparent 35%, rgb(255 255 255 / .7) 50%, transparent 65%);
+  transform: translateX(-120%); transition: transform .8s;
+}
+.carte-boite:hover .carte-physique::after { transform: translateX(120%); }
+.cp-bande { height: 9%; background: repeating-linear-gradient(90deg, var(--rose) 0 25%, var(--jaune) 25% 50%, #2f5bd3 50% 75%, var(--encre) 75% 100%); border-bottom: 2px solid var(--encre); }
+.cp-corps { flex: 1; display: flex; align-items: center; justify-content: space-between; gap: 4%; padding: 4% 6% 0; }
+.cp-gauche p { margin: 0; }
+.cp-type {
+  display: inline-block; margin-bottom: .5em !important; padding: .15em .55em;
+  font-size: clamp(.5rem, 1.1vw, .7rem); font-weight: 600; letter-spacing: .08em; text-transform: uppercase;
+  color: #fff; background: var(--rose-fonce); border-radius: 999px;
+}
+.cp-nom-asso { font-family: var(--titre); font-size: clamp(.78rem, 1.7vw, 1.15rem); line-height: 1.38; }
+.cp-validite { margin-top: .5em !important; font-size: clamp(.55rem, 1.1vw, .75rem); font-weight: 600; color: var(--gris); }
+/* Le logo de la COOP en noir, comme sur la vraie carte */
+.cp-logo { width: 40%; margin-top: -4%; filter: brightness(0); }
+.cp-champs { display: flex; gap: 6%; padding: 0 6% 6%; font-size: clamp(.55rem, 1.1vw, .75rem); font-weight: 600; }
+.cp-champs span { flex: 1; display: flex; align-items: flex-end; gap: .4em; }
+.cp-champs span:last-child { flex: .6; }
+.cp-champs i { flex: 1; height: 1px; margin-bottom: .25em; border-bottom: 1.5px dotted var(--encre); }
 .carte-tampon {
-  position: absolute; right: 6%; bottom: 9%; padding: .25rem .7rem;
-  font-family: var(--titre); font-size: clamp(.7rem, 1.4vw, .95rem); letter-spacing: .04em; text-transform: uppercase;
-  color: var(--rose-fonce); border: 2.5px solid var(--rose-fonce); border-radius: 8px; transform: rotate(-10deg); opacity: .9;
+  position: absolute; right: 5%; bottom: 5%; padding: .2rem .6rem;
+  font-family: var(--titre); font-size: clamp(.6rem, 1.2vw, .85rem); letter-spacing: .04em; text-transform: uppercase;
+  color: var(--rose-fonce); background: rgb(255 255 255 / .75);
+  border: 2.5px solid var(--rose-fonce); border-radius: 8px; transform: rotate(-12deg);
 }
 /* L'étiquette de prix */
 .carte-prix {
