@@ -434,17 +434,25 @@ select { font: inherit; padding: .5rem .8rem; border: var(--bord); border-radius
   border: 2.5px solid var(--rose-fonce); border-radius: 8px; transform: rotate(-12deg);
 }
 /* L'étiquette de prix */
-.carte-prix-groupe { display: flex; flex-wrap: wrap; justify-content: center; gap: .8rem; }
+.carte-prix-groupe { display: flex; flex-wrap: wrap; justify-content: center; gap: 1rem; }
+/* Étiquettes de prix façon magasin : un petit trou rond à gauche */
 .carte-prix {
-  display: inline-flex; align-items: baseline; gap: .6rem; margin: 0; padding: .55rem 1.2rem;
-  background: var(--jaune); border: var(--bord); border-radius: 999px; box-shadow: 4px 4px 0 var(--encre);
+  position: relative; display: inline-flex; align-items: center; gap: .65rem; margin: 0;
+  min-width: 11.5rem; padding: .6rem 1.1rem .6rem 2.3rem;
+  background: var(--jaune); border: var(--bord); border-radius: 10px 999px 999px 10px; box-shadow: 4px 4px 0 var(--encre);
   transform: rotate(2deg);
 }
-.carte-prix strong { font-family: var(--titre); font-weight: 400; font-size: 2rem; line-height: 1; }
-.carte-prix > span { display: flex; flex-direction: column; line-height: 1.15; font-weight: 600; font-size: .85rem; }
+.carte-prix::before {
+  content: ""; position: absolute; left: .75rem; top: 50%; width: .7rem; height: .7rem; transform: translateY(-50%);
+  background: var(--rose); border: 2px solid var(--encre); border-radius: 50%;
+}
+.carte-prix strong { font-family: var(--titre); font-weight: 400; font-size: 2rem; line-height: 1; white-space: nowrap; }
+.carte-prix > span { display: flex; flex-direction: column; line-height: 1.15; font-weight: 600; font-size: .82rem; }
 .carte-prix b { font-size: .95rem; }
-.carte-prix-prof { background: #fff; transform: rotate(-2deg); }
-.carte-prix-prof strong { font-size: 1.6rem; }
+/* Version enseignant·e : bleue, texte blanc */
+.carte-prix-prof { background: #2f5bd3; color: #fff; transform: rotate(-2deg); }
+.carte-prix-prof > span span { opacity: .85; }
+
 /* Encadré enseignant·es */
 .carte-profs {
   display: flex; align-items: center; gap: .7rem; margin: 1.3rem 0 0; padding: .75rem .95rem; max-width: 32rem;
