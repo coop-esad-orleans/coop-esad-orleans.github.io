@@ -25,7 +25,7 @@ const MEMBRES = [
   { prenom: "Amaury", nom: "Doison", annee: 1, filiere: "DNA", roles: ["Graphiste adjoint"], photo: "images/equipe/amaury.jpg" },
   { prenom: "Ange", nom: "Douis", annee: 3, filiere: "DAD", roles: ["Responsable événements", "Graphiste adjointe"], photo: "images/equipe/ange.jpg" },
   { prenom: "Dana", nom: "Dudarenko", annee: 3, filiere: "DAD", roles: ["Chargé des stocks"], photo: "images/equipe/dana.jpg" },
-  { prenom: "Pauline", nom: "Emonet", annee: 2, filiere: "AAD", roles: ["Secrétaire adjointe", "Chargé des relations"], photo: "images/equipe/pauline.jpg" },
+  { prenom: "Pauline", nom: "Emonet", annee: 2, filiere: "AAD", roles: ["Secrétaire adjointe", "Chargé des relations"], photo: "images/equipe/pauline.jpg?v=202612051348" },
   { prenom: "Alice", nom: "Fischer", annee: 1, filiere: "DNA", roles: ["Responsable événements"], photo: "images/equipe/alice-f.jpg" },
   { prenom: "Inesa", nom: "Hakobyan", annee: 3, filiere: "DAD", roles: ["Chargé des stocks"], photo: "images/equipe/inesa.jpg" },
   { prenom: "Anais", nom: "Jori", annee: 3, filiere: "EM", roles: ["Responsable des commandes fournisseurs"], photo: "images/equipe/anais.jpg" },
