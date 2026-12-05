@@ -269,9 +269,17 @@ function ajouterAuPanier(id, couleur) {
 function afficherPanier() {
   const nb = panier.reduce((s, l) => s + l.quantite, 0);
   $("#compteur-panier").textContent = nb;
+  $("#panier-compte").textContent = nb;
+  $("#panier-compte").hidden = nb === 0;
 
   if (!panier.length) {
-    $("#panier-lignes").innerHTML = `<p class="panier-vide">${T("panierVide")}</p>`;
+    $("#panier-lignes").innerHTML = `<div class="panier-vide">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M10 24h44l-5 28a4 4 0 0 1-4 3H19a4 4 0 0 1-4-3z" fill="#efc95b" stroke="#1d1a1a" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><path d="M22 24l8-14M42 24l-8-14" fill="none" stroke="#1d1a1a" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><path d="M24 34v12M32 34v12M40 34v12" fill="none" stroke="#1d1a1a" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/></svg>
+      <p class="panier-vide-titre">${T("panierVide")}</p>
+      <p>${T("panierVideSous")}</p>
+      <button class="bouton bouton-plein" id="panier-vers-catalogue">${T("voirCatalogue")}</button>
+    </div>`;
+    $("#panier-vers-catalogue").onclick = () => { ouvrirPanier(false); $("#catalogue").scrollIntoView({ behavior: "smooth" }); };
   } else {
     $("#panier-lignes").innerHTML = panier.map((l, i) => {
       const p = PRODUITS.find((x) => x.id === l.id);

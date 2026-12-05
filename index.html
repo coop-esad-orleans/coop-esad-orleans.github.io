@@ -6,7 +6,7 @@
   <title>La COOP · matériel d'art de l'ESAD Orléans</title>
   <meta name="description" content="La COOP, l'association étudiante de l'ESAD Orléans : du matériel d'art à petit prix, en vente directement à l'école.">
   <link rel="icon" href="images/logo.png">
-  <link rel="stylesheet" href="style.css?v=202612050204">
+  <link rel="stylesheet" href="style.css?v=202612050211">
 </head>
 <body>
 
@@ -231,17 +231,19 @@
   <div class="voile" id="voile" hidden></div>
   <aside class="panier" id="panier" aria-label="Panier" data-t-aria="panier" aria-hidden="true">
     <div class="panier-tete">
-      <h2 data-t="tonPanier">Ton panier</h2>
+      <h2><span data-t="tonPanier">Ton panier</span> <span class="panier-compte" id="panier-compte">0</span></h2>
       <button class="fermer" id="fermer-panier" aria-label="Fermer le panier" data-t-aria="fermer">×</button>
     </div>
     <div class="panier-lignes" id="panier-lignes"></div>
     <div class="panier-pied">
       <p class="total"><span data-t="total">Total</span><strong id="total">0,00 €</strong></p>
-      <label class="champ"><span data-t="prenom">Ton prénom et ta classe</span>
-        <input type="text" id="nom-client" placeholder="ex. Camille, 2e année DNA" data-t-placeholder="prenomPh">
-      </label>
-      <button class="bouton bouton-plein bouton-large" id="reserver" data-t="envoyer">Envoyer ma réservation</button>
-      <p class="note" data-t="envoyerNote">Ça ouvre ton application mail avec la liste. Paiement et retrait à la COOP.</p>
+      <label class="champ champ-nom" for="nom-client"><span data-t-html="prenom">Entre ton <strong>NOM</strong>, Prénom et classe</span></label>
+      <input class="champ-saisie" type="text" id="nom-client" placeholder="ex. MARTIN Camille, 2e année DNA" data-t-placeholder="prenomPh" autocomplete="name">
+      <button class="bouton bouton-plein bouton-large bouton-reserver" id="reserver" data-t="envoyer">Envoyer ma réservation</button>
+      <p class="retrait-coop">
+        <span class="retrait-icone" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M5 13l3-6h16l3 6" fill="#fff" stroke="#1d1a1a" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><path d="M5 13h22v3a3.7 3.7 0 0 1-7.3 0 3.7 3.7 0 0 1-7.4 0A3.7 3.7 0 0 1 5 16z" fill="#e95a93" stroke="#1d1a1a" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><path d="M7 19v7h18v-7" fill="#fff" stroke="#1d1a1a" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><path d="M13 26v-5h6v5" fill="none" stroke="#1d1a1a" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/></svg></span>
+        <span data-t="retraitCoop">Paiement et retrait à la COOP</span>
+      </p>
       <button class="lien" id="vider" data-t="vider">Vider le panier</button>
     </div>
   </aside>
@@ -282,9 +284,9 @@
     </button>
   </div>
 
-  <script src="produits.js?v=202612050204"></script>
-  <script src="membres.js?v=202612050204"></script>
-  <script src="traductions.js?v=202612050204"></script>
-  <script src="app.js?v=202612050204"></script>
+  <script src="produits.js?v=202612050211"></script>
+  <script src="membres.js?v=202612050211"></script>
+  <script src="traductions.js?v=202612050211"></script>
+  <script src="app.js?v=202612050211"></script>
 </body>
 </html>

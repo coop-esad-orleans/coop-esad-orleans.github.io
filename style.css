@@ -497,7 +497,24 @@ body.bloque .langues { display: none; }
 .panier-tete { display: flex; align-items: center; justify-content: space-between; padding: 1.1rem 1.3rem; background: var(--rose); border-bottom: var(--bord); }
 .fermer { width: 2.4rem; height: 2.4rem; font-size: 1.5rem; line-height: 1; background: #fff; border: var(--bord); border-radius: 50%; }
 .panier-lignes { flex: 1; overflow-y: auto; padding: .5rem 1.3rem; }
-.panier-vide { text-align: center; padding: 3rem 0; font-weight: 200; }
+.panier-vide { display: flex; flex-direction: column; align-items: center; gap: .5rem; padding: 3rem 1rem; text-align: center; }
+.panier-vide svg { width: 96px; margin-bottom: .5rem; transform: rotate(-6deg); }
+.panier-vide p { margin: 0; font-weight: 600; color: var(--gris); }
+.panier-vide .panier-vide-titre { font-family: var(--titre); font-size: 1.4rem; color: var(--encre); }
+.panier-vide .bouton { margin-top: 1rem; box-shadow: 4px 4px 0 var(--rose); }
+.panier-compte { display: inline-grid; place-items: center; min-width: 2rem; height: 2rem; padding: 0 .5rem; margin-left: .3rem; vertical-align: middle; font-family: var(--texte); font-size: 1rem; font-weight: 600; color: var(--encre); background: var(--jaune); border: 2px solid var(--encre); border-radius: 999px; }
+.panier-compte[hidden] { display: none; }
+/* Champ NOM, Prénom, classe */
+.champ-nom { font-size: .95rem; font-weight: 600; letter-spacing: .01em; }
+.champ-nom strong { font-family: var(--titre); font-weight: 400; letter-spacing: .04em; color: var(--rose-fonce); }
+.champ-saisie { width: 100%; margin-top: -.3rem; padding: .8rem .95rem; font: inherit; font-weight: 600; border: var(--bord); border-radius: 12px; background: var(--papier); transition: box-shadow .15s, background .15s; }
+.champ-saisie::placeholder { font-weight: 200; color: #9b938e; }
+.champ-saisie:focus { outline: none; background: #fff; box-shadow: 4px 4px 0 var(--rose); }
+.bouton-reserver:disabled { background: #ece6dd; color: #9b938e; border-color: #cfc7bd; opacity: 1; }
+/* Encadré « Paiement et retrait à la COOP » */
+.retrait-coop { display: flex; align-items: center; justify-content: center; gap: .6rem; margin: 0; padding: .7rem .9rem; font-weight: 600; font-size: .95rem; background: var(--jaune); border: var(--bord); border-radius: 12px; }
+.retrait-icone { flex: none; display: grid; place-items: center; width: 2.1rem; height: 2.1rem; background: #fff; border: 2px solid var(--encre); border-radius: 50%; }
+.retrait-icone svg { width: 1.4rem; height: 1.4rem; }
 .ligne { display: grid; grid-template-columns: 64px 1fr auto; gap: .8rem; align-items: center; padding: .9rem 0; border-bottom: 1.5px dashed #d8cfc4; }
 .ligne-visuel { display: grid; place-items: center; aspect-ratio: 1; padding: .3rem; background: #f6efe2; border: 1.5px solid var(--encre); border-radius: 10px; }
 .ligne-visuel img { object-fit: contain; }
@@ -513,7 +530,7 @@ body.bloque .langues { display: none; }
 .total strong { font-family: var(--titre); font-weight: 400; font-size: 1.6rem; }
 .champ { display: flex; flex-direction: column; gap: .3rem; font-size: .85rem; }
 .champ input { font: inherit; font-weight: 200; padding: .65rem .8rem; border: var(--bord); border-radius: 10px; }
-.panier-pied .note, .panier-pied > .lien { margin: 0; text-align: center; font-size: .82rem; }
+.panier-pied > .lien { margin: 0; align-self: center; font-size: .82rem; color: var(--gris); }
 
 /* Toast */
 .toast {
