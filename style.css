@@ -782,6 +782,30 @@ html:lang(ko) .heros h1 { line-height: 1.2; }
 html:lang(ko) .heros-intro, html:lang(ko) .note, html:lang(ko) .produit-detail, html:lang(ko) .atouts div span,
 html:lang(ko) .tuile-accroche, html:lang(ko) .infos-bloc p, html:lang(ko) .insta-scan { font-weight: 400; }
 
+/* ----- Ukrainien : Bowlby One et Hanken n'ont pas l'alphabet cyrillique ----- */
+html:lang(uk) {
+  --titre: "Arial Black", "Helvetica Neue", Arial, sans-serif;
+  --texte: "Hanken Grotesk", "Helvetica Neue", Arial, sans-serif;
+}
+html:lang(uk) .prix, html:lang(uk) .total strong, html:lang(uk) .carte-prix strong { font-family: "Bowlby One", sans-serif; }
+html:lang(uk) h1, html:lang(uk) h2, html:lang(uk) h3, html:lang(uk) .tuile-nom { font-weight: 900; letter-spacing: -.01em; }
+html:lang(uk) .heros-intro, html:lang(uk) .note, html:lang(uk) .produit-detail, html:lang(uk) .atouts div span,
+html:lang(uk) .tuile-accroche, html:lang(uk) .infos-bloc p, html:lang(uk) .insta-scan, html:lang(uk) .fiche-description { font-weight: 400; }
+
+html:lang(uk) .sticker-texte { font-size: .8rem; }
+
+/* ----- Chinois : polices chinoises du système ----- */
+html:lang(zh) {
+  --titre: "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+  --texte: "Hanken Grotesk", "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+}
+html:lang(zh) h1, html:lang(zh) h2, html:lang(zh) h3, html:lang(zh) .tuile-nom,
+html:lang(zh) .atouts strong, html:lang(zh) .sticker-texte, html:lang(zh) .logo-texte { font-weight: 800; }
+html:lang(zh) .prix, html:lang(zh) .total strong, html:lang(zh) .carte-prix strong { font-family: "Bowlby One", sans-serif; }
+html:lang(zh) .heros h1 { line-height: 1.3; }
+html:lang(zh) .heros-intro, html:lang(zh) .note, html:lang(zh) .produit-detail, html:lang(zh) .atouts div span,
+html:lang(zh) .tuile-accroche, html:lang(zh) .infos-bloc p, html:lang(zh) .insta-scan, html:lang(zh) .fiche-description { font-weight: 400; }
+
 /* ----- Bulle de langue ----- */
 .langues { position: fixed; left: 1.2rem; bottom: 1.2rem; z-index: 45; display: flex; flex-direction: column; align-items: flex-start; gap: .6rem; }
 .langues-bulle {
