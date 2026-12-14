@@ -11,3 +11,17 @@ README.md
 images/capture.png
 .DS_Store
 .vscode/
+
+# Supabase : état local et secrets, jamais en ligne
+supabase/.temp/
+supabase/.branches/
+supabase/functions/.env
+
+# Gestion du stock : reste uniquement sur l'ordinateur de la COOP
+gestion.html
+gestion.js
+gestion.css
+
+# Outil local de mise à jour de l'app
+Mettre à jour l'app.command
+Publier le site.command

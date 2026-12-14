@@ -1,0 +1,20 @@
+{
+  "name": "La COOP · ESAD Orléans",
+  "short_name": "La COOP",
+  "description": "Le matériel d'art de la COOP, l'asso étudiante de l'ESAD Orléans : catalogue, prix, stock en direct et réservation.",
+  "lang": "fr",
+  "dir": "ltr",
+  "start_url": "./?source=app",
+  "scope": "./",
+  "id": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#fffaf2",
+  "theme_color": "#e95a93",
+  "categories": ["shopping", "education"],
+  "icons": [
+    { "src": "images/app/icone-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "images/app/icone-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "images/app/icone-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

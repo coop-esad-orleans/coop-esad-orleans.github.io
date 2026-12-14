@@ -228,7 +228,13 @@ h1, h2, h3 { font-family: var(--titre); font-weight: 400; line-height: 1.05; mar
 }
 .tuile:hover { transform: translate(-3px, -3px); box-shadow: 7px 7px 0 var(--encre); }
 .tuile:focus-visible { outline: 3px solid var(--rose); outline-offset: 3px; }
-.tuile-dessin, .tuile-outils { color: #fff; }
+.tuile-dessin, .tuile-outils, .tuile-feutres, .tuile-gravure { color: #fff; }
+/* « Prix en boutique » : plus petit qu'un prix */
+.prix.prix-boutique { font-size: .8rem; line-height: 1.2; }
+/* Stock en direct : variante épuisée barrée, alerte orange quand il en reste peu */
+.teinte.epuisee, .teinte-texte.epuisee { opacity: .45; position: relative; }
+.teinte-texte.epuisee { text-decoration: line-through; }
+.teinte.epuisee::after { content: ""; position: absolute; inset: 45% -2px auto; height: 2px; background: var(--encre); transform: rotate(-35deg); }
 .tuile-nom { position: relative; z-index: 1; font-family: var(--titre); font-size: clamp(1.35rem, 1.9vw, 1.7rem); line-height: 1.1; }
 .tuile-accroche { position: relative; z-index: 1; max-width: 68%; font-weight: 600; font-size: .88rem; line-height: 1.35; opacity: .85; }
 /* Étiquette « 4 produits → » en bas */
@@ -251,7 +257,7 @@ h1, h2, h3 { font-family: var(--titre); font-weight: 400; line-height: 1.05; mar
 }
 .tuile-objet svg { width: 100%; }
 .tuile:hover .tuile-objet { transform: rotate(4deg) translate(-6px, -8px) scale(1.06); }
-.tuile-dessin .tuile-objet svg *[stroke="#1d1a1a"], .tuile-outils .tuile-objet svg *[stroke="#1d1a1a"] { stroke: #1d1a1a; }
+.tuile-dessin .tuile-objet svg *[stroke="#1d1a1a"], .tuile-outils .tuile-objet svg *[stroke="#1d1a1a"], .tuile-feutres .tuile-objet svg *[stroke="#1d1a1a"], .tuile-gravure .tuile-objet svg *[stroke="#1d1a1a"] { stroke: #1d1a1a; }
 
 /* Outils du catalogue */
 .outils-catalogue { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem; }
@@ -853,4 +859,58 @@ html:lang(zh) .tuile-accroche, html:lang(zh) .infos-bloc p, html:lang(zh) .insta
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+
+/* =========================================================
+   APP INSTALLABLE : bannière, guide iPhone, plein écran
+   ========================================================= */
+.app-banniere {
+  position: fixed; z-index: 46; right: 1.2rem; bottom: 1.2rem; width: min(380px, calc(100% - 2.4rem));
+  display: grid; grid-template-columns: auto 1fr auto auto; align-items: center; gap: .7rem;
+  background: var(--carte); border: var(--bord); border-radius: 16px; box-shadow: var(--ombre);
+  padding: .7rem .7rem .7rem .8rem; animation: app-arrive .4s cubic-bezier(.2, .8, .2, 1) both;
+}
+.app-banniere[hidden] { display: none; }
+.app-banniere-icone { width: 46px; height: 46px; border-radius: 11px; border: var(--bord); }
+.app-banniere-texte { display: grid; font-size: .82rem; line-height: 1.3; }
+.app-banniere-texte strong { font-family: var(--titre); font-weight: 400; font-size: .95rem; }
+.app-banniere .bouton { padding: .5rem .9rem; font-size: .85rem; }
+.app-banniere-fermer { background: none; border: 0; font-size: 1.4rem; line-height: 1; cursor: pointer; color: var(--gris); padding: .2rem .3rem; }
+@keyframes app-arrive { from { transform: translateY(120%); opacity: 0; } }
+body.bloque .app-banniere { display: none; }
+
+.bouton-app {
+  display: inline-flex; align-items: center; gap: .5rem; font: inherit; font-weight: 600; cursor: pointer;
+  background: var(--jaune); color: var(--encre); border: var(--bord); border-radius: 999px; padding: .35rem .9rem .35rem .4rem;
+  box-shadow: 3px 3px 0 var(--encre);
+}
+.bouton-app img { width: 28px; height: 28px; border-radius: 7px; }
+.bouton-app[hidden] { display: none; }
+
+.app-guide { position: fixed; inset: 0; z-index: 60; background: rgb(29 26 26 / .55); display: flex; align-items: flex-end; justify-content: center; padding: 1rem; }
+.app-guide[hidden] { display: none; }
+.app-guide-carte {
+  position: relative; width: min(420px, 100%); background: var(--papier); border: var(--bord); border-radius: 20px;
+  box-shadow: var(--ombre); padding: 1.4rem 1.3rem 1.2rem; text-align: center; animation: app-arrive .35s both;
+}
+.app-guide-icone { width: 64px; height: 64px; border-radius: 15px; border: var(--bord); }
+.app-guide h2 { font-size: 1.25rem; margin: .6rem 0 .8rem; }
+.app-guide ol { list-style: none; padding: 0; margin: 0 0 1rem; text-align: left; display: grid; gap: .55rem; }
+.app-guide li { display: flex; align-items: center; gap: .7rem; background: var(--carte); border: var(--bord); border-radius: 12px; padding: .6rem .8rem; }
+.app-guide-num { flex: none; width: 26px; height: 26px; border-radius: 50%; background: var(--rose); color: #fff; display: grid; place-items: center; font-family: var(--titre); font-size: .85rem; }
+.app-guide-picto { width: 24px; height: 24px; margin-left: auto; color: #2f5bd3; flex: none; }
+.app-guide-autre { display: none; margin: 0 0 .8rem; color: var(--rose-fonce); font-weight: 600; }
+.app-guide.autre-navigateur .app-guide-autre { display: block; }
+.app-guide-fermer { position: absolute; top: .5rem; right: .7rem; background: none; border: 0; font-size: 1.6rem; cursor: pointer; }
+
+/* Ouverte comme une app (plein écran) : on respecte l'encoche et la barre du bas des iPhone */
+.app-installee body { padding-left: env(safe-area-inset-left); padding-right: env(safe-area-inset-right); }
+.app-installee .bandeau { padding-top: env(safe-area-inset-top); }
+.app-installee .langues { bottom: calc(1.2rem + env(safe-area-inset-bottom)); }
+.app-installee .pied { padding-bottom: calc(2rem + env(safe-area-inset-bottom)); }
+@media (display-mode: standalone) { body { overscroll-behavior-y: none; } }
+
+@media (max-width: 760px) {
+  /* Sur téléphone, la bannière se place au-dessus de la bulle de langue */
+  .app-banniere { right: .8rem; left: .8rem; width: auto; bottom: 4.6rem; }
 }

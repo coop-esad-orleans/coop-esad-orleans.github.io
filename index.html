@@ -2,11 +2,19 @@
 <html lang="fr">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>La COOP · matériel d'art de l'ESAD Orléans</title>
   <meta name="description" content="La COOP, l'association étudiante de l'ESAD Orléans : du matériel d'art à petit prix, en vente directement à l'école.">
-  <link rel="icon" href="images/logo.png">
-  <link rel="stylesheet" href="style.css?v=202612051348">
+  <link rel="icon" href="images/app/favicon-48.png" sizes="48x48">
+  <!-- Application installable (téléphone, tablette) -->
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta name="theme-color" content="#e95a93">
+  <link rel="apple-touch-icon" href="images/app/apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="La COOP">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <link rel="stylesheet" href="style.css?v=202612141000">
 </head>
 <body>
 
@@ -32,7 +40,7 @@
     </a>
 
     <form class="recherche" role="search" onsubmit="return false">
-      <input type="search" id="recherche" placeholder="Rechercher : acrylique, carton mousse…" aria-label="Rechercher un produit" data-t-placeholder="recherche" data-t-aria="rechercheAria">
+      <input type="search" id="recherche" placeholder="Rechercher : posca, bristol, carton plume…" aria-label="Rechercher un produit" data-t-placeholder="recherche" data-t-aria="rechercheAria">
       <span class="recherche-icone" aria-hidden="true">⌕</span>
     </form>
 
@@ -285,6 +293,7 @@
     <div>
       <p data-t-html="piedAsso"><strong>La COOP</strong> · Association étudiante de l'ESAD Orléans</p>
       <p class="pied-insta"><a href="https://www.instagram.com/coop.esad.orleans/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.3" cy="6.7" r="1.2" fill="currentColor"/></svg>@coop.esad.orleans</a></p>
+      <p><button class="bouton-app" data-installer-app hidden><img src="images/app/icone-192.png" alt=""> <span data-t="appInstaller">Installer l'app La COOP</span></button></p>
       <p class="note" data-t="piedNote">Prix indicatifs, paiement sur place. Les produits réservés sont gardés une semaine.</p>
     </div>
   </footer>
@@ -381,6 +390,35 @@
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <!-- Bulle de langue -->
+  <!-- Bannière « Installe l'app » (affichée seulement si le téléphone le permet) -->
+  <div class="app-banniere" id="app-banniere" hidden role="dialog" aria-labelledby="app-banniere-titre">
+    <img src="images/app/icone-192.png" alt="" class="app-banniere-icone">
+    <div class="app-banniere-texte">
+      <strong id="app-banniere-titre" data-t="appTitre">L'app La COOP</strong>
+      <span data-t="appBanniere">Le catalogue et le stock dans ta poche, même sans réseau.</span>
+    </div>
+    <button class="bouton bouton-plein" data-installer-app hidden data-t="appInstallerCourt">Installer</button>
+    <button class="app-banniere-fermer" id="app-banniere-fermer" aria-label="Fermer" data-t-aria="fermer">×</button>
+  </div>
+
+  <!-- Guide d'installation sur iPhone / iPad (Apple ne permet pas l'installation en un clic) -->
+  <div class="app-guide" id="app-guide-ios" hidden>
+    <div class="app-guide-carte" role="dialog" aria-labelledby="app-guide-titre">
+      <button class="app-guide-fermer" data-fermer-guide aria-label="Fermer" data-t-aria="fermer">×</button>
+      <img src="images/app/icone-192.png" alt="" class="app-guide-icone">
+      <h2 id="app-guide-titre" data-t="appIosTitre">Installe La COOP sur ton iPhone</h2>
+      <p class="app-guide-autre" data-t="appIosSafari">Ouvre d'abord cette page dans Safari.</p>
+      <ol>
+        <li><span class="app-guide-num">1</span><span data-t="appIos1">Touche le bouton Partager</span>
+          <svg viewBox="0 0 24 24" aria-hidden="true" class="app-guide-picto"><path d="M12 3v12M7.5 7.5 12 3l4.5 4.5M5 11v8a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></li>
+        <li><span class="app-guide-num">2</span><span data-t="appIos2">Choisis « Sur l'écran d'accueil »</span>
+          <svg viewBox="0 0 24 24" aria-hidden="true" class="app-guide-picto"><rect x="4" y="4" width="16" height="16" rx="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 8v8M8 12h8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></li>
+        <li><span class="app-guide-num">3</span><span data-t="appIos3">Touche « Ajouter » : l'icône COOP apparaît !</span></li>
+      </ol>
+      <button class="bouton bouton-plein bouton-large" data-fermer-guide data-t="appIosOk">C'est noté</button>
+    </div>
+  </div>
+
   <div class="langues" id="langues">
     <ul class="langues-menu" id="langues-menu" role="menu" hidden></ul>
     <button class="langues-bulle" id="langues-bulle" aria-haspopup="true" aria-expanded="false" aria-label="Changer de langue" data-t-aria="langueAria">
@@ -389,10 +427,20 @@
     </button>
   </div>
 
-  <script src="produits.js?v=202612051348"></script>
-  <script src="membres.js?v=202612051348"></script>
-  <script src="traductions.js?v=202612051348"></script>
-  <script src="traductions-plus.js?v=202612051348"></script>
-  <script src="app.js?v=202612051348"></script>
+  <script src="produits.js?v=202612141000"></script>
+  <script src="membres.js?v=202612141000"></script>
+  <script src="traductions.js?v=202612141000"></script>
+  <script src="traductions-plus.js?v=202612141000"></script>
+  <script src="catalogue-trad/fr.js?v=202612141000"></script>
+  <script src="catalogue-trad/en.js?v=202612141000"></script>
+  <script src="catalogue-trad/es.js?v=202612141000"></script>
+  <script src="catalogue-trad/ko.js?v=202612141000"></script>
+  <script src="catalogue-trad/uk.js?v=202612141000"></script>
+  <script src="catalogue-trad/zh.js?v=202612141000"></script>
+  <script src="app.js?v=202612141000"></script>
+  <!-- Stock en direct (Supabase) -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
+  <script src="stock-live.js?v=202612141000"></script>
+  <script src="app-installer.js"></script>
 </body>
 </html>

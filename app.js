@@ -20,7 +20,16 @@ const choixCouleur = {}; // id produit -> index de la couleur choisie
 let panier = lirePanier();
 
 const $ = (sel) => document.querySelector(sel);
-const euros = (n) => n.toLocaleString(LANGUES[langue].locale, { style: "currency", currency: "EUR" });
+// Un prix absent (null) s'affiche « Prix en boutique »
+const euros = (n) => n == null ? T("prixBoutique") : n.toLocaleString(LANGUES[langue].locale, { style: "currency", currency: "EUR" });
+// Prix d'un produit pour une variante donnée (prixVariantes si les variantes ont des prix différents)
+const prixDe = (p, variante) => (p.prixVariantes && variante != null && p.prixVariantes[variante] != null ? p.prixVariantes[variante] : p.prix);
+// Prix de la variante choisie (index i dans p.couleurs)
+const prixChoisi = (p, i) => prixDe(p, p.couleurs ? p.couleurs[i].nom : null);
+// Prix d'une ligne de panier (null si le produit n'a pas encore de prix)
+const prixLigne = (p, q, variante) => { const u = prixDe(p, variante); return u == null ? null : u * q; };
+// Couleur du dessin : la teinte choisie, sauf pour les choix en texte (formats, grammages)
+const couleurDessin = (p, i) => (p.couleurs && !p.choixTexte ? p.couleurs[i].hex : p.couleurFixe || "#e95a93");
 
 /* ---------------------------------------------------------
    Langue : français par défaut, ou celle du téléphone de
@@ -98,11 +107,16 @@ function visuel(type, c) {
    --------------------------------------------------------- */
 // Objet dessiné dans chaque tuile de rayon : [forme, couleur]
 const OBJETS_RAYONS = {
-  peinture: ["tube", "#efc95b"],
   dessin: ["crayon", "#e95a93"],
-  papiers: ["carnet", "#e95a93"],
-  maquette: ["plaque", "#efc95b"],
-  outils: ["cutter", "#efc95b"],
+  feutres: ["feutre", "#efc95b"],
+  peinture: ["pinceau", "#efc95b"],
+  carnets: ["carnet", "#e95a93"],
+  papiers: ["papier", "#efc95b"],
+  maquette: ["plaque", "#e95a93"],
+  gravure: ["cutter", "#efc95b"],
+  colle: ["tube", "#efc95b"],
+  outils: ["regle", "#efc95b"],
+  papeterie: ["rouleau", "#e95a93"],
 };
 
 function afficherRayons() {
@@ -154,15 +168,15 @@ function produitsFiltres() {
   const mots = sansAccents(etat.recherche).split(/\s+/).filter(Boolean);
   let liste = PRODUITS.filter((p) => {
     if (etat.categorie !== "tout" && p.categorie !== etat.categorie) return false;
-    if (etat.enStock && p.stock === "rupture") return false;
+    if (etat.enStock && toutEpuise(p)) return false;
     const cat = CATEGORIES.find((c) => c.id === p.categorie);
     const texte = sansAccents([p.nom, p.detail, nomProduit(p), detailProduit(p), p.categorie, nomCategorie(cat),
       ...(p.couleurs || []).flatMap((c) => [c.nom, nomTeinte(c.nom)])].join(" "));
     return mots.every((m) => texte.includes(m));
   });
   const tris = {
-    "prix-croissant": (a, b) => a.prix - b.prix,
-    "prix-decroissant": (a, b) => b.prix - a.prix,
+    "prix-croissant": (a, b) => (a.prix ?? Infinity) - (b.prix ?? Infinity),
+    "prix-decroissant": (a, b) => (b.prix ?? -Infinity) - (a.prix ?? -Infinity),
     nom: (a, b) => nomProduit(a).localeCompare(nomProduit(b), langue),
   };
   if (tris[etat.tri]) liste = [...liste].sort(tris[etat.tri]);
@@ -171,22 +185,43 @@ function produitsFiltres() {
 
 const STOCKS = { ok: "stockOk", peu: "stockPeu", rupture: "stockRupture" };
 
+/* ---------------------------------------------------------
+   Stock en direct : stock-live.js remplit window.STOCK_LIVE
+   à partir de la base Supabase (mise à jour par la caisse SumUp
+   et la page de gestion). Sans connexion, on garde le champ
+   « stock » de produits.js.
+   --------------------------------------------------------- */
+function etatStock(p, i) {
+  const v = p.couleurs ? p.couleurs[i].nom : null;
+  const s = window.STOCK_LIVE && window.STOCK_LIVE.pour(p.id, v);
+  return s || { etat: p.stock, n: null };
+}
+// Un produit est épuisé si toutes ses variantes le sont
+const toutEpuise = (p) => (p.couleurs || [null]).every((_, k) => etatStock(p, k).etat === "rupture");
+const texteStock = (s) => (s.etat === "peu" && s.n != null ? T("stockReste", s.n) : T(STOCKS[s.etat]));
+// Appelée par stock-live.js à chaque changement de stock
+window.rafraichirStock = () => {
+  afficherProduits();
+  if (typeof ficheOuverte !== "undefined" && ficheOuverte) remplirFiche();
+};
+
 function carte(p) {
   const i = choixCouleur[p.id] || 0;
-  const couleur = p.couleurs ? p.couleurs[i].hex : p.couleurFixe || "#e95a93";
+  const couleur = couleurDessin(p, i);
   const image = p.image
     ? `<img src="${p.image}" alt="${nomProduit(p)}" loading="lazy">`
     : visuel(p.visuel, couleur);
   const pastilles = p.couleurs
     ? `<div class="teintes ${p.choixTexte ? "teintes-texte" : ""}" role="group" aria-label="${T("teinteAria")}">
         ${p.couleurs.map((c, j) => p.choixTexte
-          ? `<button class="teinte-texte ${j === i ? "choisie" : ""}" data-teinte="${j}">${nomTeinte(c.nom)}</button>`
-          : `<button class="teinte ${j === i ? "choisie" : ""}" data-teinte="${j}" style="--teinte:${c.hex}" title="${nomTeinte(c.nom)}" aria-label="${nomTeinte(c.nom)}"></button>`
+          ? `<button class="teinte-texte ${j === i ? "choisie" : ""} ${etatStock(p, j).etat === "rupture" ? "epuisee" : ""}" data-teinte="${j}">${nomTeinte(c.nom)}</button>`
+          : `<button class="teinte ${j === i ? "choisie" : ""} ${etatStock(p, j).etat === "rupture" ? "epuisee" : ""}" data-teinte="${j}" style="--teinte:${c.hex}" title="${nomTeinte(c.nom)}" aria-label="${nomTeinte(c.nom)}"></button>`
         ).join("")}
       </div>
       <p class="teinte-nom">${nomTeinte(p.couleurs[i].nom)}</p>`
     : "";
-  const rupture = p.stock === "rupture";
+  const st = etatStock(p, i);
+  const rupture = st.etat === "rupture";
   return `<article class="produit" data-id="${p.id}" tabindex="0" aria-label="${nomProduit(p)}">
     <div class="produit-visuel">
       ${p.badge ? `<span class="badge">${nomBadge(p.badge)}</span>` : ""}
@@ -198,8 +233,8 @@ function carte(p) {
       <p class="produit-detail">${detailProduit(p)}</p>
       ${pastilles}
       <div class="produit-bas">
-        <span class="prix">${euros(p.prix)}</span>
-        <span class="stock stock-${p.stock}">${T(STOCKS[p.stock])}</span>
+        <span class="prix ${prixChoisi(p, i) == null ? "prix-boutique" : ""}">${euros(prixChoisi(p, i))}</span>
+        <span class="stock stock-${st.etat}">${texteStock(st)}</span>
       </div>
       <button class="bouton bouton-plein bouton-large ajouter" ${rupture ? "disabled" : ""}>
         ${rupture ? T("indisponible") : T("ajouter")}
@@ -286,7 +321,7 @@ function afficherPanier() {
   } else {
     $("#panier-lignes").innerHTML = panier.map((l, i) => {
       const p = PRODUITS.find((x) => x.id === l.id);
-      const teinte = p.couleurs && p.couleurs.find((c) => c.nom === l.couleur);
+      const teinte = !p.choixTexte && p.couleurs && p.couleurs.find((c) => c.nom === l.couleur);
       const mini = p.image ? `<img src="${p.image}" alt="">` : visuel(p.visuel, teinte ? teinte.hex : p.couleurFixe || "#e95a93");
       return `<div class="ligne" data-index="${i}">
         <div class="ligne-visuel">${mini}</div>
@@ -300,13 +335,13 @@ function afficherPanier() {
           </div>
         </div>
         <div class="ligne-prix">
-          <strong>${euros(p.prix * l.quantite)}</strong>
+          <strong>${euros(prixLigne(p, l.quantite, l.couleur))}</strong>
           <button class="lien" data-action="suppr">${T("retirer")}</button>
         </div>
       </div>`;
     }).join("");
   }
-  $("#total").textContent = euros(totalPanier());
+  $("#total").textContent = texteTotal();
   $("#reserver").disabled = !panier.length;
   $("#carte-case").classList.toggle("cochee", ajoutCarte);
   $("#carte-statut").hidden = !ajoutCarte;
@@ -321,8 +356,15 @@ var PRIX_CARTE = { etudiant: 2.5, prof: 5 };
 var ajoutCarte = localStorage.getItem("la-coop-carte") === "oui";
 var statutCarte = localStorage.getItem("la-coop-carte-statut") === "prof" ? "prof" : "etudiant";
 const totalArticles = () =>
-  panier.reduce((s, l) => s + PRODUITS.find((p) => p.id === l.id).prix * l.quantite, 0);
+  panier.reduce((s, l) => s + (prixDe(PRODUITS.find((p) => p.id === l.id), l.couleur) ?? 0) * l.quantite, 0);
 function totalPanier() { return totalArticles() + (ajoutCarte ? PRIX_CARTE[statutCarte] : 0); }
+// Des articles du panier n'ont pas encore de prix sur le site ?
+const prixManquants = () => panier.some((l) => prixDe(PRODUITS.find((p) => p.id === l.id), l.couleur) == null);
+// Le total affiché : « 5,00 € + prix en boutique » s'il manque des prix
+function texteTotal() {
+  if (!prixManquants()) return euros(totalPanier());
+  return totalPanier() > 0 ? `${euros(totalPanier())} + ${T("prixBoutiqueCourt")}` : T("prixBoutique");
+}
 
 $("#carte-statut").addEventListener("click", (e) => {
   const b = e.target.closest("[data-statut]");
@@ -359,7 +401,9 @@ $("#reserver").addEventListener("click", () => {
   const nom = $("#nom-client").value.trim();
   const lignes = panier.map((l) => {
     const p = PRODUITS.find((x) => x.id === l.id);
-    return `- ${l.quantite} × ${p.nom}${l.couleur ? " (" + l.couleur + ")" : ""} : ${euros(p.prix * l.quantite)}`;
+    const u = prixDe(p, l.couleur);
+    const prix = u == null ? "prix en boutique" : (u * l.quantite).toLocaleString("fr-FR", { style: "currency", currency: "EUR" });
+    return `- ${l.quantite} × ${p.nom}${l.couleur ? " (" + l.couleur + ")" : ""} : ${prix}`;
   });
   const corps = [
     "Bonjour la COOP,",
@@ -368,7 +412,7 @@ $("#reserver").addEventListener("click", () => {
     ...(ajoutCarte ? [`- Carte adhérent·e ${statutCarte === "prof" ? "enseignant·e" : "étudiant·e"} (je ne l'ai pas encore) : ${euros(PRIX_CARTE[statutCarte])}`] : []),
     ...lignes,
     "",
-    `Total : ${euros(totalPanier())}`,
+    `Total : ${totalPanier().toLocaleString("fr-FR", { style: "currency", currency: "EUR" })}${prixManquants() ? " + articles au prix en boutique" : ""}`,
     langue !== "fr" ? `(Langue du site : ${LANGUES[langue].nom})` : "",
     nom ? `\n${nom}` : "",
   ].join("\n");
@@ -598,28 +642,29 @@ function remplirFiche() {
   const p = PRODUITS.find((x) => x.id === ficheOuverte);
   const cat = CATEGORIES.find((c) => c.id === p.categorie);
   const i = choixCouleur[p.id] || 0;
-  const couleur = p.couleurs ? p.couleurs[i].hex : p.couleurFixe || "#e95a93";
+  const couleur = couleurDessin(p, i);
 
   $("#fiche-visuel").innerHTML = p.image ? `<img src="${p.image}" alt="${nomProduit(p)}">` : visuel(p.visuel, couleur);
   $("#fiche-visuel").style.setProperty("--fond-rayon", cat.couleur);
   $("#fiche-rayon").textContent = nomCategorie(cat);
   $("#fiche-nom").textContent = nomProduit(p);
   $("#fiche-detail").textContent = detailProduit(p);
-  $("#fiche-prix").textContent = euros(p.prix);
-  $("#fiche-stock").textContent = T(STOCKS_LONGS[p.stock]);
-  $("#fiche-stock").className = "fiche-stock stock-" + p.stock;
+  $("#fiche-prix").textContent = euros(prixChoisi(p, i));
+  const st = etatStock(p, i);
+  $("#fiche-stock").textContent = st.etat === "peu" && st.n != null ? T("stockResteLong", st.n) : T(STOCKS_LONGS[st.etat]);
+  $("#fiche-stock").className = "fiche-stock stock-" + st.etat;
   $("#fiche-description").textContent = DESCRIPTIONS_TRAD[langue]?.[p.id] || p.description || "";
 
   $("#fiche-teintes").innerHTML = p.couleurs
-    ? `<p class="fiche-label">${T("teinte")} : <strong>${nomTeinte(p.couleurs[i].nom)}</strong></p>
+    ? `<p class="fiche-label">${T(p.choixTexte ? "choix" : "teinte")} : <strong>${nomTeinte(p.couleurs[i].nom)}</strong></p>
        <div class="teintes ${p.choixTexte ? "teintes-texte" : ""}" role="group" aria-label="${T("teinteAria")}">
        ${p.couleurs.map((c, j) => p.choixTexte
-          ? `<button class="teinte-texte ${j === i ? "choisie" : ""}" data-teinte="${j}">${nomTeinte(c.nom)}</button>`
-          : `<button class="teinte ${j === i ? "choisie" : ""}" data-teinte="${j}" style="--teinte:${c.hex}" title="${nomTeinte(c.nom)}" aria-label="${nomTeinte(c.nom)}"></button>`
+          ? `<button class="teinte-texte ${j === i ? "choisie" : ""} ${etatStock(p, j).etat === "rupture" ? "epuisee" : ""}" data-teinte="${j}">${nomTeinte(c.nom)}</button>`
+          : `<button class="teinte ${j === i ? "choisie" : ""} ${etatStock(p, j).etat === "rupture" ? "epuisee" : ""}" data-teinte="${j}" style="--teinte:${c.hex}" title="${nomTeinte(c.nom)}" aria-label="${nomTeinte(c.nom)}"></button>`
         ).join("")}</div>`
     : "";
 
-  const rupture = p.stock === "rupture";
+  const rupture = st.etat === "rupture";
   $("#fiche-qte").textContent = ficheQuantite;
   $("#fiche-ajouter").disabled = rupture;
   $("#fiche-ajouter").textContent = rupture ? T("indisponible") : T("ajouter");
