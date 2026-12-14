@@ -11,7 +11,40 @@
    ========================================================= */
 (() => {
   if ("serviceWorker" in navigator && location.protocol !== "file:") {
-    window.addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(() => {}));
+    // Mise à jour automatique : dès qu'une nouvelle version est publiée,
+    // le téléphone la télécharge et la page se recharge toute seule.
+    const avaitUneVersion = !!navigator.serviceWorker.controller; // pas de rechargement au tout premier lancement
+    let enregistrement = null;
+    let rechargementPrevu = false;
+
+    // On attend un moment calme : panier ou fiche fermés, personne en train d'écrire
+    const occupe = () => {
+      const el = document.activeElement;
+      return document.body.classList.contains("bloque") ||
+        (el && (el.tagName === "INPUT" || el.tagName === "TEXTAREA") && el.value);
+    };
+    const recharger = () => {
+      if (document.visibilityState === "visible" && occupe()) { setTimeout(recharger, 3000); return; }
+      location.reload();
+    };
+    navigator.serviceWorker.addEventListener("controllerchange", () => {
+      if (!avaitUneVersion || rechargementPrevu) return;
+      rechargementPrevu = true;
+      recharger();
+    });
+
+    // Va voir s'il y a du nouveau en ligne
+    const verifier = () => { if (enregistrement && navigator.onLine) enregistrement.update().catch(() => {}); };
+
+    window.addEventListener("load", () => {
+      navigator.serviceWorker.register("sw.js", { updateViaCache: "none" })
+        .then((r) => { enregistrement = r; })
+        .catch(() => {});
+    });
+    // Quand on revient dans l'app (elle était en arrière-plan), et toutes les 5 minutes
+    document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") verifier(); });
+    window.addEventListener("online", verifier);
+    setInterval(verifier, 5 * 60 * 1000);
   }
 
   const dejaInstallee = window.matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;

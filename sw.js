@@ -9,7 +9,7 @@
      les nouveautés), la copie du téléphone si pas de réseau.
    - Le stock en direct (Supabase) n'est jamais mis en cache.
    ========================================================= */
-const VERSION = "coop-20261214-141119";
+const VERSION = "coop-20261214-141520";
 const FICHIERS = [
   "./",
   "app-installer.js",
