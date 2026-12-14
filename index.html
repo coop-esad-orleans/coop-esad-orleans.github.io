@@ -14,7 +14,7 @@
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-title" content="La COOP">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
-  <link rel="stylesheet" href="style.css?v=202612141000">
+  <link rel="stylesheet" href="style.css?v=202612141700">
 </head>
 <body>
 
@@ -113,77 +113,6 @@
       </li>
     </ul>
 
-    <!-- Carte adhérent·e : à prendre une fois avant le premier achat -->
-    <section class="section carte" id="carte">
-      <div class="carte-boite">
-        <div class="carte-texte">
-          <p class="carte-surtitre" data-t="carteSurtitre">Avant ton premier achat</p>
-          <h2 data-t="carteTitre">La carte adhérent·e</h2>
-          <p class="carte-intro" data-t="carteIntro">Pour acheter à la COOP, il te faut la carte adhérent·e. Tu la paies une seule fois, et elle est valable pendant toute ta scolarité à l'ESAD.</p>
-          <ul class="carte-points">
-            <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#efc95b" stroke="#1d1a1a" stroke-width="2"/><path d="M7.5 12.5l3 3 6-6.5" fill="none" stroke="#1d1a1a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-t="carte1">Paye 2,50 € une seule fois, directement à la COOP</span></li>
-            <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#efc95b" stroke="#1d1a1a" stroke-width="2"/><path d="M7.5 12.5l3 3 6-6.5" fill="none" stroke="#1d1a1a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-t="carte2">Valable pendant toute ta scolarité à l'ESAD</span></li>
-            <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#efc95b" stroke="#1d1a1a" stroke-width="2"/><path d="M7.5 12.5l3 3 6-6.5" fill="none" stroke="#1d1a1a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-t="carte3">Achète autant de fois que tu veux, à prix étudiant</span></li>
-          </ul>
-          <p class="carte-profs">
-            <span class="carte-profs-icone" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M2 9.5L12 5l10 4.5-10 4.5z" fill="#efc95b" stroke="#1d1a1a" stroke-width="1.8" stroke-linejoin="round"/><path d="M6.5 11.5v4c0 1.4 2.5 2.8 5.5 2.8s5.5-1.4 5.5-2.8v-4" fill="#fff" stroke="#1d1a1a" stroke-width="1.8" stroke-linejoin="round"/></svg></span>
-            <span data-t-html="carteProfs">Vous êtes enseignant·e ? La carte est à <strong>5&nbsp;€</strong>, et vous pouvez utiliser le site exactement comme les étudiant·es.</span>
-          </p>
-        </div>
-        <div class="carte-visuel">
-          <div class="carte-physique" role="img" aria-label="Carte adhérent·e de la COOP" data-t-aria="carteAlt">
-            <div class="cp-bande"></div>
-            <div class="cp-corps">
-              <div class="cp-gauche">
-                <p class="cp-type">Carte adhérent·e</p>
-                <p class="cp-nom-asso">Coopérative Étudiante<br>ÉSAD Orléans</p>
-                <p class="cp-validite">Valable toute ta scolarité</p>
-              </div>
-              <img class="cp-logo" src="images/logo.png" alt="">
-            </div>
-            <div class="cp-champs">
-              <span>Nom <i></i></span>
-              <span>N° <i></i></span>
-            </div>
-            <span class="carte-tampon" aria-hidden="true" data-t="carteTampon">Adhérent·e</span>
-          </div>
-          <div class="carte-prix-groupe">
-            <p class="carte-prix"><strong>2,50&nbsp;€</strong><span><b data-t="prixEtudiant">étudiant·e</b><span data-t="carteUneFois">une seule fois</span></span></p>
-            <p class="carte-prix carte-prix-prof"><strong>5&nbsp;€</strong><span><b data-t="prixProf">enseignant·e</b><span data-t="carteUneFois">une seule fois</span></span></p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Rayons en tuiles -->
-    <section class="section section-rayons">
-      <div class="section-tete">
-        <h2 data-t="nosRayons">Nos rayons</h2>
-      </div>
-      <div class="tuiles" id="tuiles"></div>
-    </section>
-
-    <!-- Catalogue -->
-    <section class="section" id="catalogue">
-      <div class="section-tete">
-        <h2 id="titre-catalogue">Tout le catalogue</h2>
-        <div class="outils-catalogue">
-          <span id="nb-resultats"></span>
-          <label class="case">
-            <input type="checkbox" id="filtre-stock"> <span data-t="enStock">En stock seulement</span>
-          </label>
-          <select id="tri" aria-label="Trier les produits" data-t-aria="triAria">
-            <option value="defaut" data-t="triDefaut">Trier : pertinence</option>
-            <option value="prix-croissant" data-t="triPrixCroissant">Prix croissant</option>
-            <option value="prix-decroissant" data-t="triPrixDecroissant">Prix décroissant</option>
-            <option value="nom" data-t="triNom">Nom A → Z</option>
-          </select>
-        </div>
-      </div>
-      <div class="grille" id="grille"></div>
-      <p class="vide" id="vide" hidden><span data-t="aucun">Aucun produit ne correspond. Essaie un autre mot, ou</span> <button class="lien" id="tout-voir" data-t="voisTout">vois tout le catalogue</button>.</p>
-    </section>
-
     <!-- Comment ça marche -->
     <section class="section etapes-section">
       <div class="section-tete">
@@ -221,6 +150,35 @@
           </span>
         </li>
       </ol>
+    </section>
+
+    <!-- Rayons en tuiles -->
+    <section class="section section-rayons">
+      <div class="section-tete">
+        <h2 data-t="nosRayons">Nos rayons</h2>
+      </div>
+      <div class="tuiles" id="tuiles"></div>
+    </section>
+
+    <!-- Catalogue -->
+    <section class="section" id="catalogue">
+      <div class="section-tete">
+        <h2 id="titre-catalogue">Tout le catalogue</h2>
+        <div class="outils-catalogue">
+          <span id="nb-resultats"></span>
+          <label class="case">
+            <input type="checkbox" id="filtre-stock"> <span data-t="enStock">En stock seulement</span>
+          </label>
+          <select id="tri" aria-label="Trier les produits" data-t-aria="triAria">
+            <option value="defaut" data-t="triDefaut">Trier : pertinence</option>
+            <option value="prix-croissant" data-t="triPrixCroissant">Prix croissant</option>
+            <option value="prix-decroissant" data-t="triPrixDecroissant">Prix décroissant</option>
+            <option value="nom" data-t="triNom">Nom A → Z</option>
+          </select>
+        </div>
+      </div>
+      <div class="grille" id="grille"></div>
+      <p class="vide" id="vide" hidden><span data-t="aucun">Aucun produit ne correspond. Essaie un autre mot, ou</span> <button class="lien" id="tout-voir" data-t="voisTout">vois tout le catalogue</button>.</p>
     </section>
 
     <!-- Infos pratiques -->
@@ -305,7 +263,38 @@
       <h2><span data-t="tonPanier">Ton panier</span> <span class="panier-compte" id="panier-compte">0</span></h2>
       <button class="fermer" id="fermer-panier" aria-label="Fermer le panier" data-t-aria="fermer">×</button>
     </div>
-    <div class="panier-lignes" id="panier-lignes"></div>
+    <div class="panier-onglets" role="tablist">
+      <button type="button" role="tab" id="onglet-articles" data-onglet="articles" aria-selected="true" data-t="ongletArticles">Mes articles</button>
+      <button type="button" role="tab" id="onglet-carte" data-onglet="carte" aria-selected="false">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="5.5" width="19" height="13" rx="2.5" fill="#fff" stroke="#1d1a1a" stroke-width="2"/><rect x="2.5" y="9" width="19" height="3" fill="#1d1a1a"/></svg>
+        <span data-t="ongletCarte">Carte adhérent·e</span>
+      </button>
+    </div>
+    <div class="panier-lignes" id="panier-lignes" role="tabpanel" aria-labelledby="onglet-articles"></div>
+      <!-- Carte adhérent·e : à prendre une fois avant le premier achat -->
+      <section class="panier-carte" id="carte" role="tabpanel" aria-labelledby="onglet-carte" hidden>
+        <div class="pc-tete">
+          <div class="pc-mini" aria-hidden="true">
+            <span class="pc-mini-bande"></span>
+            <img src="images/logo.png" alt="">
+            <span class="pc-mini-tampon" data-t="carteTampon">Adhérent·e</span>
+          </div>
+          <div>
+            <p class="carte-surtitre" data-t="carteSurtitre">Avant ton premier achat</p>
+            <h3 id="panier-carte-titre" data-t="carteTitre">La carte adhérent·e</h3>
+          </div>
+        </div>
+        <p class="carte-intro" data-t="carteIntro">Pour acheter à la COOP, il te faut la carte adhérent·e. Tu la paies une seule fois, et elle est valable pendant toute ta scolarité à l'ESAD.</p>
+        <ul class="carte-points">
+            <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#efc95b" stroke="#1d1a1a" stroke-width="2"/><path d="M7.5 12.5l3 3 6-6.5" fill="none" stroke="#1d1a1a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-t="carte1">Paye 2,50 € une seule fois, directement à la COOP</span></li>
+            <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#efc95b" stroke="#1d1a1a" stroke-width="2"/><path d="M7.5 12.5l3 3 6-6.5" fill="none" stroke="#1d1a1a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-t="carte2">Valable pendant toute ta scolarité à l'ESAD</span></li>
+            <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#efc95b" stroke="#1d1a1a" stroke-width="2"/><path d="M7.5 12.5l3 3 6-6.5" fill="none" stroke="#1d1a1a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-t="carte3">Achète autant de fois que tu veux, à prix étudiant</span></li>
+          </ul>
+        <p class="carte-profs">
+            <span class="carte-profs-icone" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M2 9.5L12 5l10 4.5-10 4.5z" fill="#efc95b" stroke="#1d1a1a" stroke-width="1.8" stroke-linejoin="round"/><path d="M6.5 11.5v4c0 1.4 2.5 2.8 5.5 2.8s5.5-1.4 5.5-2.8v-4" fill="#fff" stroke="#1d1a1a" stroke-width="1.8" stroke-linejoin="round"/></svg></span>
+            <span data-t-html="carteProfs">Vous êtes enseignant·e ? La carte est à <strong>5&nbsp;€</strong>, et vous pouvez utiliser le site exactement comme les étudiant·es.</span>
+          </p>
+      </section>
     <div class="panier-pied">
       <div class="carte-case" id="carte-case">
         <label class="carte-case-ligne">
@@ -427,20 +416,20 @@
     </button>
   </div>
 
-  <script src="produits.js?v=202612141000"></script>
-  <script src="membres.js?v=202612141000"></script>
-  <script src="traductions.js?v=202612141000"></script>
-  <script src="traductions-plus.js?v=202612141000"></script>
-  <script src="catalogue-trad/fr.js?v=202612141000"></script>
-  <script src="catalogue-trad/en.js?v=202612141000"></script>
-  <script src="catalogue-trad/es.js?v=202612141000"></script>
-  <script src="catalogue-trad/ko.js?v=202612141000"></script>
-  <script src="catalogue-trad/uk.js?v=202612141000"></script>
-  <script src="catalogue-trad/zh.js?v=202612141000"></script>
-  <script src="app.js?v=202612141000"></script>
+  <script src="produits.js?v=202612141700"></script>
+  <script src="membres.js?v=202612141700"></script>
+  <script src="traductions.js?v=202612141700"></script>
+  <script src="traductions-plus.js?v=202612141700"></script>
+  <script src="catalogue-trad/fr.js?v=202612141700"></script>
+  <script src="catalogue-trad/en.js?v=202612141700"></script>
+  <script src="catalogue-trad/es.js?v=202612141700"></script>
+  <script src="catalogue-trad/ko.js?v=202612141700"></script>
+  <script src="catalogue-trad/uk.js?v=202612141700"></script>
+  <script src="catalogue-trad/zh.js?v=202612141700"></script>
+  <script src="app.js?v=202612141700"></script>
   <!-- Stock en direct (Supabase) -->
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
-  <script src="stock-live.js?v=202612141000"></script>
+  <script src="stock-live.js?v=202612141700"></script>
   <script src="app-installer.js"></script>
 </body>
 </html>

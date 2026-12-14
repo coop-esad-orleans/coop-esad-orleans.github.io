@@ -384,89 +384,52 @@ select { font: inherit; padding: .5rem .8rem; border: var(--bord); border-radius
 .pied-insta a { display: inline-flex; align-items: center; gap: .4rem; color: var(--jaune); text-decoration: none; }
 .pied-insta a:hover { text-decoration: underline; }
 
-/* Carte adhérent·e */
-.carte { padding-top: clamp(2.5rem, 5vw, 4rem); padding-bottom: 0; }
-.carte-boite {
-  display: grid; grid-template-columns: 1.1fr 1fr; align-items: center; gap: clamp(1.5rem, 4vw, 3.5rem);
-  max-width: 1150px; margin: 0 auto; padding: clamp(1.5rem, 4vw, 3rem);
-  background: var(--rose); border: var(--bord); border-radius: 26px; box-shadow: 8px 8px 0 var(--encre);
+/* Carte adhérent·e : dans le tiroir du panier */
+/* Onglets du panier : « Mes articles » / « Carte adhérent·e » */
+.panier-onglets { display: flex; gap: .4rem; padding: .7rem 1.3rem 0; border-bottom: 2px solid var(--encre); }
+.panier-onglets button {
+  display: inline-flex; align-items: center; gap: .4rem; margin-bottom: -2px; padding: .5rem .9rem;
+  font: inherit; font-size: .88rem; font-weight: 600; color: var(--encre);
+  background: #f3ebde; border: 2px solid var(--encre); border-radius: 12px 12px 0 0; cursor: pointer;
+}
+.panier-onglets button svg { width: 1.1rem; height: 1.1rem; }
+.panier-onglets button:hover { background: var(--jaune); }
+.panier-onglets button[aria-selected="true"] { background: var(--papier); border-bottom-color: var(--papier); }
+#onglet-carte[aria-selected="true"] { background: var(--rose); border-bottom-color: var(--rose); }
+.panier-carte[hidden], .panier-lignes[hidden] { display: none; }
+.panier-carte { flex: 1; overflow-y: auto; padding: 1.1rem 1.3rem 1.3rem; background: var(--rose); }
+.pc-tete { display: flex; align-items: center; gap: .9rem; }
+.pc-tete h3 { margin: 0; font-family: var(--titre); font-weight: 400; font-size: 1.35rem; line-height: 1.1; }
+/* La carte en miniature, posée de travers */
+.pc-mini {
+  position: relative; flex: none; width: 92px; aspect-ratio: 85.6 / 54; overflow: hidden;
+  display: grid; place-items: center;
+  background: #fff linear-gradient(135deg, #fff 0%, #fdfaf4 60%, #f6efe2 100%);
+  border: 2px solid var(--encre); border-radius: 9px; box-shadow: 3px 3px 0 var(--encre); transform: rotate(-6deg);
+}
+.pc-mini-bande { position: absolute; inset: 0 0 auto; height: 11%; background: repeating-linear-gradient(90deg, var(--rose) 0 25%, var(--jaune) 25% 50%, #2f5bd3 50% 75%, var(--encre) 75% 100%); border-bottom: 1.5px solid var(--encre); }
+.pc-mini img { width: 52%; margin-top: 6%; filter: brightness(0); }
+.pc-mini-tampon {
+  position: absolute; right: 4%; bottom: 6%; padding: 0 .25rem; font-family: var(--titre); font-size: .45rem; text-transform: uppercase;
+  color: var(--rose-fonce); border: 1.5px solid var(--rose-fonce); border-radius: 4px; transform: rotate(-12deg); background: rgb(255 255 255 / .8);
 }
 .carte-surtitre {
-  display: inline-block; margin: 0 0 .8rem; padding: .3rem .8rem; font-size: .85rem; font-weight: 600;
+  display: inline-block; margin: 0 0 .35rem; padding: .2rem .65rem; font-size: .72rem; font-weight: 600;
   background: var(--encre); color: var(--jaune); border-radius: 999px;
 }
-.carte-texte h2 { font-size: clamp(2rem, 4.2vw, 3.4rem); line-height: 1.1; }
-.carte-intro { margin: .9rem 0 1.2rem; max-width: 30rem; font-size: 1.05rem; font-weight: 600; line-height: 1.55; }
-.carte-points { display: flex; flex-direction: column; gap: .6rem; margin: 0; padding: 0; list-style: none; }
-.carte-points li { display: flex; align-items: center; gap: .65rem; font-weight: 600; }
-.carte-points svg { flex: none; width: 1.7rem; height: 1.7rem; }
-.carte-visuel { position: relative; display: flex; flex-direction: column; align-items: center; gap: 1.4rem; }
-/* La carte posée comme un vrai objet */
-.carte-physique {
-  position: relative; width: 100%; max-width: 440px; aspect-ratio: 85.6 / 54; overflow: hidden;
-  display: flex; flex-direction: column;
-  background: #fff linear-gradient(135deg, #fff 0%, #fdfaf4 60%, #f6efe2 100%);
-  border: var(--bord); border-radius: 18px; box-shadow: 6px 6px 0 var(--encre);
-  transform: rotate(-4deg); transition: transform .3s cubic-bezier(.2, .8, .2, 1);
-}
-.carte-boite:hover .carte-physique { transform: rotate(0deg) translateY(-4px); }
-/* Reflet qui passe sur la carte au survol */
-.carte-physique::after {
-  content: ""; position: absolute; inset: 0; pointer-events: none;
-  background: linear-gradient(115deg, transparent 35%, rgb(255 255 255 / .7) 50%, transparent 65%);
-  transform: translateX(-120%); transition: transform .8s;
-}
-.carte-boite:hover .carte-physique::after { transform: translateX(120%); }
-.cp-bande { height: 9%; background: repeating-linear-gradient(90deg, var(--rose) 0 25%, var(--jaune) 25% 50%, #2f5bd3 50% 75%, var(--encre) 75% 100%); border-bottom: 2px solid var(--encre); }
-.cp-corps { flex: 1; display: flex; align-items: center; justify-content: space-between; gap: 4%; padding: 4% 6% 0; }
-.cp-gauche p { margin: 0; }
-.cp-type {
-  display: inline-block; margin-bottom: .5em !important; padding: .15em .55em;
-  font-size: clamp(.5rem, 1.1vw, .7rem); font-weight: 600; letter-spacing: .08em; text-transform: uppercase;
-  color: #fff; background: var(--rose-fonce); border-radius: 999px;
-}
-.cp-nom-asso { font-family: var(--titre); font-size: clamp(.78rem, 1.7vw, 1.15rem); line-height: 1.38; }
-.cp-validite { margin-top: .5em !important; font-size: clamp(.55rem, 1.1vw, .75rem); font-weight: 600; color: var(--gris); }
-/* Le logo de la COOP en noir, comme sur la vraie carte */
-.cp-logo { width: 40%; margin-top: -4%; filter: brightness(0); }
-.cp-champs { display: flex; gap: 6%; padding: 0 6% 6%; font-size: clamp(.55rem, 1.1vw, .75rem); font-weight: 600; }
-.cp-champs span { flex: 1; display: flex; align-items: flex-end; gap: .4em; }
-.cp-champs span:last-child { flex: .6; }
-.cp-champs i { flex: 1; height: 1px; margin-bottom: .25em; border-bottom: 1.5px dotted var(--encre); }
-.carte-tampon {
-  position: absolute; right: 5%; bottom: 5%; padding: .2rem .6rem;
-  font-family: var(--titre); font-size: clamp(.6rem, 1.2vw, .85rem); letter-spacing: .04em; text-transform: uppercase;
-  color: var(--rose-fonce); background: rgb(255 255 255 / .75);
-  border: 2.5px solid var(--rose-fonce); border-radius: 8px; transform: rotate(-12deg);
-}
-/* L'étiquette de prix */
-.carte-prix-groupe { display: flex; flex-wrap: wrap; justify-content: center; gap: 1rem; }
-/* Étiquettes de prix façon magasin : un petit trou rond à gauche */
-.carte-prix {
-  position: relative; display: inline-flex; align-items: center; gap: .65rem; margin: 0;
-  min-width: 11.5rem; padding: .6rem 1.1rem .6rem 2.3rem;
-  background: var(--jaune); border: var(--bord); border-radius: 10px 999px 999px 10px; box-shadow: 4px 4px 0 var(--encre);
-  transform: rotate(2deg);
-}
-.carte-prix::before {
-  content: ""; position: absolute; left: .75rem; top: 50%; width: .7rem; height: .7rem; transform: translateY(-50%);
-  background: var(--rose); border: 2px solid var(--encre); border-radius: 50%;
-}
-.carte-prix strong { font-family: var(--titre); font-weight: 400; font-size: 2rem; line-height: 1; white-space: nowrap; }
-.carte-prix > span { display: flex; flex-direction: column; line-height: 1.15; font-weight: 600; font-size: .82rem; }
-.carte-prix b { font-size: .95rem; }
-/* Version enseignant·e : bleue, texte blanc */
-.carte-prix-prof { background: #2f5bd3; color: #fff; transform: rotate(-2deg); }
-.carte-prix-prof > span span { opacity: .85; }
+.carte-intro { margin: .85rem 0 .7rem; font-size: .9rem; font-weight: 600; line-height: 1.5; }
+.carte-points { display: flex; flex-direction: column; gap: .45rem; margin: 0 0 .8rem; padding: 0; list-style: none; }
+.carte-points li { display: flex; align-items: center; gap: .55rem; font-size: .88rem; font-weight: 600; line-height: 1.3; }
+.carte-points svg { flex: none; width: 1.35rem; height: 1.35rem; }
 
 /* Encadré enseignant·es */
 .carte-profs {
-  display: flex; align-items: center; gap: .7rem; margin: 1.3rem 0 0; padding: .75rem .95rem; max-width: 32rem;
-  font-weight: 600; font-size: .95rem; line-height: 1.45; background: #fff; border: var(--bord); border-radius: 14px; box-shadow: 4px 4px 0 var(--encre);
+  display: flex; align-items: center; gap: .6rem; margin: 0 0 .8rem; padding: .6rem .75rem;
+  font-weight: 600; font-size: .84rem; line-height: 1.4; background: #fff; border: 2px solid var(--encre); border-radius: 12px;
 }
 .carte-profs strong { color: var(--rose-fonce); }
-.carte-profs-icone { flex: none; display: grid; place-items: center; width: 2.4rem; height: 2.4rem; background: var(--rose); border: 2px solid var(--encre); border-radius: 50%; }
-.carte-profs-icone svg { width: 1.5rem; height: 1.5rem; }
+.carte-profs-icone { flex: none; display: grid; place-items: center; width: 2rem; height: 2rem; background: var(--rose); border: 2px solid var(--encre); border-radius: 50%; }
+.carte-profs-icone svg { width: 1.25rem; height: 1.25rem; }
 
 /* Rappel sous les boutons de l'accueil */
 .heros-carte {
@@ -739,7 +702,7 @@ body.bloque .langues { display: none; }
   .sticker { left: -6%; top: -5%; bottom: auto; width: 7.6rem; height: 7.6rem; }
   .sticker-texte { font-size: .8rem; }
   .sticker-forme circle { display: none; }
-  .langues { left: .8rem; bottom: .8rem; }
+  .langues { right: .8rem; bottom: .8rem; }
   .langues-bulle { padding: .65rem 1rem .65rem .8rem; font-size: .95rem; }
   .atouts { grid-template-columns: 1fr 1fr; }
   .atouts li:nth-child(2) { border-right: 0; }
@@ -813,7 +776,7 @@ html:lang(zh) .heros-intro, html:lang(zh) .note, html:lang(zh) .produit-detail, 
 html:lang(zh) .tuile-accroche, html:lang(zh) .infos-bloc p, html:lang(zh) .insta-scan, html:lang(zh) .fiche-description { font-weight: 400; }
 
 /* ----- Bulle de langue ----- */
-.langues { position: fixed; left: 1.2rem; bottom: 1.2rem; z-index: 45; display: flex; flex-direction: column; align-items: flex-start; gap: .6rem; }
+.langues { position: fixed; right: 1.2rem; bottom: 1.2rem; z-index: 45; display: flex; flex-direction: column; align-items: flex-end; gap: .6rem; }
 .langues-bulle {
   display: flex; align-items: center; gap: .55rem;
   padding: .8rem 1.2rem .8rem 1rem; font-size: 1.05rem;
@@ -851,8 +814,8 @@ html:lang(zh) .tuile-accroche, html:lang(zh) .infos-bloc p, html:lang(zh) .insta
   .fiche-visuel { padding: 1.5rem; }
   .fiche-infos { padding: 1.6rem 1.6rem 2rem; }
   .fenetre-idees { max-height: calc(100vh - 1rem); padding: 1.2rem; }
-  .panier-lignes { min-height: 4rem; }
-  .langues { bottom: .6rem; left: .6rem; }
+  .panier-lignes, .panier-carte { min-height: 4rem; }
+  .langues { bottom: .6rem; right: .6rem; }
   .langues-bulle { padding: .6rem; }
   .langues-bulle #langue-nom { display: none; } /* juste le globe : on garde la place pour le contenu */
 }
@@ -865,7 +828,7 @@ html:lang(zh) .tuile-accroche, html:lang(zh) .infos-bloc p, html:lang(zh) .insta
    APP INSTALLABLE : bannière, guide iPhone, plein écran
    ========================================================= */
 .app-banniere {
-  position: fixed; z-index: 46; right: 1.2rem; bottom: 1.2rem; width: min(380px, calc(100% - 2.4rem));
+  position: fixed; z-index: 46; right: 1.2rem; bottom: 5.4rem; width: min(380px, calc(100% - 2.4rem));
   display: grid; grid-template-columns: auto 1fr auto auto; align-items: center; gap: .7rem;
   background: var(--carte); border: var(--bord); border-radius: 16px; box-shadow: var(--ombre);
   padding: .7rem .7rem .7rem .8rem; animation: app-arrive .4s cubic-bezier(.2, .8, .2, 1) both;

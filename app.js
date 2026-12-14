@@ -427,7 +427,29 @@ function ouvrirPanier(ouvert) {
   $("#voile").hidden = !ouvert;
   document.body.classList.toggle("bloque", ouvert);
 }
-$("#ouvrir-panier").addEventListener("click", () => ouvrirPanier(true));
+$("#ouvrir-panier").addEventListener("click", () => { choisirOnglet("articles"); ouvrirPanier(true); });
+// « Carte adhérent·e » sur l'accueil : ouvre le panier, directement sur la carte
+function choisirOnglet(nom) {
+  document.querySelectorAll(".panier-onglets [data-onglet]").forEach((b) =>
+    b.setAttribute("aria-selected", String(b.dataset.onglet === nom))
+  );
+  $("#panier-lignes").hidden = nom !== "articles";
+  $("#carte").hidden = nom !== "carte";
+}
+$(".panier-onglets").addEventListener("click", (e) => {
+  const b = e.target.closest("[data-onglet]");
+  if (b) choisirOnglet(b.dataset.onglet);
+});
+function montrerCarte() {
+  choisirOnglet("carte");
+  ouvrirPanier(true);
+}
+document.querySelectorAll('a[href="#carte"]').forEach((a) => a.addEventListener("click", (e) => {
+  e.preventDefault();
+  montrerCarte();
+}));
+// Un ancien lien …/#carte ouvre lui aussi le panier sur la carte
+if (location.hash === "#carte") montrerCarte();
 $("#fermer-panier").addEventListener("click", () => ouvrirPanier(false));
 $("#voile").addEventListener("click", () => ouvrirPanier(false));
 document.addEventListener("keydown", (e) => e.key === "Escape" && ouvrirPanier(false));
