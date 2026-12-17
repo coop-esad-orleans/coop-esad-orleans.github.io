@@ -14,7 +14,7 @@
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-title" content="COOP Stock">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
-  <link rel="stylesheet" href="gestion.css">
+  <link rel="stylesheet" href="gestion.css?v=3">
 </head>
 <body>
   <header class="entete">
@@ -38,7 +38,16 @@
       <h2>Connexion du bureau</h2>
       <p>Seuls les membres du bureau peuvent modifier le stock. Le site public, lui, l'affiche en lecture seule.</p>
       <label>Adresse e-mail <input type="email" id="email" autocomplete="username" required></label>
-      <label>Mot de passe <input type="password" id="mdp" autocomplete="current-password" required></label>
+      <div class="champ">
+        <label for="mdp">Mot de passe</label>
+        <div class="champ-mdp">
+          <input type="password" id="mdp" autocomplete="current-password" required>
+          <button type="button" class="oeil" id="oeil" aria-label="Afficher le mot de passe" aria-pressed="false" title="Afficher le mot de passe">
+            <svg class="oeil-ouvert" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3.2"/></svg>
+            <svg class="oeil-barre" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3.2"/><path d="M4 4l16 16"/></svg>
+          </button>
+        </div>
+      </div>
       <button class="bouton bouton-plein" type="submit">Se connecter</button>
       <p class="erreur" id="erreur-connexion" hidden></p>
     </form>
@@ -100,6 +109,24 @@
 
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
   <script src="gestion.js"></script>
+  <script>
+    /* L'œil : afficher ou masquer le mot de passe tapé */
+    (() => {
+      const mdp = document.getElementById("mdp"), oeil = document.getElementById("oeil");
+      oeil.addEventListener("click", () => {
+        const voir = mdp.type === "password";
+        mdp.type = voir ? "text" : "password";
+        oeil.setAttribute("aria-pressed", String(voir));
+        const t = voir ? "Masquer le mot de passe" : "Afficher le mot de passe";
+        oeil.setAttribute("aria-label", t); oeil.title = t;
+        mdp.focus({ preventScroll: true });
+      });
+      /* Par sécurité, on le remasque à l'envoi du formulaire */
+      document.getElementById("form-connexion").addEventListener("submit", () => {
+        mdp.type = "password"; oeil.setAttribute("aria-pressed", "false");
+      });
+    })();
+  </script>
   <script>
     /* Installer « COOP Stock » sur l'écran d'accueil */
     if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});
