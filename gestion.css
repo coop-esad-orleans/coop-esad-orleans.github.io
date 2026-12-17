@@ -77,3 +77,8 @@ kbd { font: 600 .8rem "Hanken Grotesk"; border: 1.5px solid var(--encre); border
   .l-qte, .l-seuil { grid-column: span 1; }
   .inconnu, .journal li { grid-template-columns: 1fr; }
 }
+
+/* Un élément masqué reste masqué, même s’il a un display défini plus haut (ex. « Se déconnecter » avant la connexion) */
+[hidden] { display: none !important; }
+/* Bouton « Installer l’app » dans l’en-tête */
+#installer { margin-left: auto; white-space: nowrap; }

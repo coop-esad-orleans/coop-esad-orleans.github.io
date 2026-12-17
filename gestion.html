@@ -6,6 +6,14 @@
   <meta name="robots" content="noindex">
   <title>Gestion du stock · La COOP</title>
   <link rel="icon" href="favicon.ico">
+  <!-- App « COOP Stock » : à installer sur l'écran d'accueil des membres du bureau -->
+  <link rel="manifest" href="gestion.webmanifest">
+  <meta name="theme-color" content="#1d1a1a">
+  <link rel="apple-touch-icon" href="images/app/gestion-apple-touch.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="COOP Stock">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black">
   <link rel="stylesheet" href="gestion.css">
 </head>
 <body>
@@ -17,6 +25,7 @@
         <p class="sous-titre">La COOP · ESAD Orléans</p>
       </div>
     </div>
+    <button class="bouton" id="installer" hidden>Installer l'app</button>
     <div class="entete-droite" id="zone-compte" hidden>
       <span id="qui"></span>
       <button class="bouton" id="deconnexion">Se déconnecter</button>
@@ -91,5 +100,21 @@
 
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
   <script src="gestion.js"></script>
+  <script>
+    /* Installer « COOP Stock » sur l'écran d'accueil */
+    if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});
+    let invite = null;
+    const btn = document.getElementById("installer");
+    const installee = matchMedia("(display-mode: standalone)").matches || navigator.standalone;
+    const ios = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+    addEventListener("beforeinstallprompt", (e) => { e.preventDefault(); invite = e; if (!installee) btn.hidden = false; });
+    if (ios && !installee) btn.hidden = false;
+    btn.addEventListener("click", async () => {
+      if (invite) { invite.prompt(); await invite.userChoice; invite = null; btn.hidden = true; return; }
+      alert(ios ? "Dans Safari : touche le bouton Partager (carré avec une flèche), puis « Sur l'écran d'accueil », puis « Ajouter »."
+                : "Dans le menu du navigateur (⋮ ou ☰), choisis « Ajouter à l'écran d'accueil » ou « Installer l'application ».");
+    });
+    addEventListener("appinstalled", () => (btn.hidden = true));
+  </script>
 </body>
 </html>
