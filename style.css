@@ -880,3 +880,31 @@ body.bloque .app-banniere { display: none; }
 
 /* Le site est conçu en clair : on demande aux navigateurs (Samsung Internet, Chrome « mode sombre forcé ») de ne pas l’inverser. */
 :root { color-scheme: only light; }
+
+/* ----- Responsive : filets de sécurité pour tous les écrans ----- */
+/* Rien ne doit élargir la page (sinon le site « glisse » sur le côté sur tablette et téléphone) */
+html, body { max-width: 100%; overflow-x: clip; }
+img, svg, video { max-width: 100%; }
+.etapes > *, .tuiles > *, .infos > *, .grille > * { min-width: 0; }
+/* Tablettes et petits ordinateurs : les titres des étapes passent à la ligne au lieu de déborder */
+@media (max-width: 1100px) {
+  .etapes { gap: 2.2rem; }
+  .etape { padding: 1.1rem .9rem; }
+  .etape h3 { white-space: normal; text-align: left; }
+  .etape:not(:last-child)::after { right: -2rem; width: 1.5rem; height: 1.5rem; }
+}
+/* Petits téléphones : les objets décoratifs de l'accueil restent dans l'écran */
+@media (max-width: 420px) {
+  .objet-tube { right: 0; }
+  .objet-pinceau { right: 0; }
+  .objet-crayon { left: 0; }
+  .sticker { left: 0; }
+}
+/* Rayons : 2 colonnes égales sur tablette (10 rayons = 5 rangées, sans tuile isolée) */
+@media (max-width: 1000px) { .tuiles { grid-template-columns: 1fr 1fr; } }
+/* Téléphones : les noms de rayons longs (« Printmaking », « Papeterie ») tiennent dans leur tuile */
+@media (max-width: 520px) {
+  .tuile-nom { font-size: clamp(1.05rem, 5.4vw, 1.35rem); overflow-wrap: break-word; hyphens: auto; }
+  .logo-texte { white-space: nowrap; }
+}
+@media (max-width: 340px) { .tuiles { grid-template-columns: 1fr; } .logo-texte { font-size: 1.15rem; } }
