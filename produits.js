@@ -175,6 +175,7 @@ const PRODUITS = [
 
   {
     id: "crayons-couleur",
+    image: "images/produits/crayons-couleur.jpg",
     nom: "Crayons de couleur",
     detail: "À l'unité ou en boîte",
     description: "Des crayons de couleur tendres pour les croquis, les dessins colorés et les petites touches de couleur.",
@@ -184,6 +185,7 @@ const PRODUITS = [
   },
   {
     id: "porte-mine-noir",
+    image: "images/produits/porte-mine-noir.jpg",
     nom: "Porte-mine noir",
     detail: "Le porte-mine économique",
     description: "Un porte-mine simple et léger pour écrire, prendre des notes ou tracer des esquisses fines.",
@@ -191,6 +193,7 @@ const PRODUITS = [
   },
   {
     id: "pitt-oil",
+    image: "images/produits/pitt-oil.jpg",
     nom: "Crayon Pitt Oil Base",
     detail: "Faber-Castell · noir profond",
     description: "Un crayon à mine grasse d'un noir très dense, qui ne brille pas et ne s'estompe pas : idéal pour les dessins contrastés.",
@@ -342,6 +345,7 @@ const PRODUITS = [
 
   {
     id: "encre-de-chine",
+    image: "images/produits/encre-de-chine.jpg",
     nom: "Encre de Chine",
     detail: "Noire, pour la plume et le pinceau",
     description: "Une encre noire profonde, résistante à l'eau une fois sèche. Pour la plume, le pinceau, le lavis et la calligraphie.",
@@ -351,6 +355,7 @@ const PRODUITS = [
   },
   {
     id: "brou-de-noix",
+    image: "images/produits/brou-de-noix.jpg",
     nom: "Brou de noix 100 mL",
     detail: "Encre brune naturelle",
     description: "Une encre brune chaude, tirée de la noix, qui donne de beaux lavis sépia au pinceau ou à la plume.",
@@ -358,6 +363,7 @@ const PRODUITS = [
   },
   {
     id: "colorex",
+    image: "images/produits/colorex.jpg",
     nom: "Encre Colorex",
     detail: "Encre aquarelle concentrée",
     description: "Une encre aquarelle aux couleurs vives, à la plume, au pinceau ou à l'aérographe. Elle se dilue à l'eau.",
@@ -367,6 +373,7 @@ const PRODUITS = [
   },
   {
     id: "aquarelle-van-gogh",
+    image: "images/produits/aquarelle-van-gogh.jpg",
     nom: "Boîte d'aquarelle Van Gogh",
     detail: "Des godets prêts à peindre",
     description: "Une boîte d'aquarelle en godets aux couleurs lumineuses, pratique à emporter en sortie de croquis.",
@@ -374,6 +381,7 @@ const PRODUITS = [
   },
   {
     id: "godet-aquarelle",
+    image: "images/produits/godet-aquarelle.jpg",
     nom: "Godet d'aquarelle",
     detail: "À l'unité",
     description: "Un godet d'aquarelle pour compléter sa boîte ou remplacer une couleur terminée.",
@@ -381,6 +389,7 @@ const PRODUITS = [
   },
   {
     id: "gouache-pebeo",
+    image: "images/produits/gouache-pebeo.jpg",
     nom: "Gouache Pébéo",
     detail: "Tube ou set",
     description: "Une gouache couvrante et mate, qui se dilue à l'eau. Idéale pour les aplats de couleur.",
@@ -390,6 +399,7 @@ const PRODUITS = [
   },
   {
     id: "acrylique-amsterdam",
+    image: "images/produits/acrylique-amsterdam.jpg",
     nom: "Acrylique Amsterdam",
     detail: "Royal Talens",
     description: "Une peinture acrylique onctueuse qui sèche vite et reste souple. Elle tient sur papier, toile, carton et bois.",
@@ -399,6 +409,7 @@ const PRODUITS = [
   },
   {
     id: "liquitex",
+    image: "images/produits/liquitex.jpg",
     nom: "Acrylique Liquitex 60 mL",
     detail: "Acrylique fine",
     description: "Une acrylique très pigmentée, à la texture souple, pour peindre sur toile, papier ou bois.",
@@ -406,6 +417,7 @@ const PRODUITS = [
   },
   {
     id: "bombe-peinture",
+    image: "images/produits/bombe-peinture.jpg",
     nom: "Bombe de peinture",
     detail: "Aérosol",
     description: "Une peinture en aérosol pour couvrir vite de grandes surfaces : maquettes, volumes, pochoirs.",
@@ -413,6 +425,7 @@ const PRODUITS = [
   },
   {
     id: "eponge-naturelle",
+    image: "images/produits/eponge-naturelle.jpg",
     nom: "Éponge naturelle",
     detail: "Pour l'aquarelle et les textures",
     description: "Une éponge naturelle douce pour mouiller le papier, reprendre un lavis ou créer des textures.",
@@ -542,6 +555,7 @@ const PRODUITS = [
 
   {
     id: "sketchbook",
+    image: "images/produits/sketchbook.jpg",
     nom: "Sketchbook",
     detail: "A5 ou A3 140 g",
     description: "Un carnet de croquis au papier 140 g, assez épais pour le feutre et un peu de lavis.",
@@ -551,6 +565,7 @@ const PRODUITS = [
   },
   {
     id: "crokbook",
+    image: "images/produits/crokbook.jpg",
     nom: "Crok'Book Clairefontaine A5",
     detail: "Le carnet de croquis",
     description: "Un carnet de croquis à spirale, pratique à emporter partout pour dessiner sur le vif.",
@@ -558,6 +573,7 @@ const PRODUITS = [
   },
   {
     id: "carnet-recycle",
+    image: "images/produits/carnet-recycle.jpg",
     nom: "Carnet recyclé A3",
     detail: "Papier recyclé",
     description: "Un grand carnet A3 au papier recyclé, pour les recherches grand format.",
@@ -567,6 +583,7 @@ const PRODUITS = [
   },
   {
     id: "carnets-voyage",
+    image: "images/produits/carnets-voyage.jpg",
     nom: "Lot de carnets de voyage A6",
     detail: "Petits carnets à emporter",
     description: "Des petits carnets A6 à glisser dans une poche, pour noter et dessiner en déplacement.",
@@ -647,9 +664,9 @@ const PRODUITS = [
     nom: "Papier Keaykolour",
     detail: "Parchemin, Recycled, Chalk",
     description: "Des papiers de création teintés dans la masse, au toucher doux. Le Recycled Particles Snow montre de fines particules dans la feuille.",
-    categorie: "papiers", prix: 0.08, visuel: "papier", stock: "ok",
+    categorie: "papiers", prix: 0.07, visuel: "papier", stock: "ok",
     couleurs: choix("Parchemin crème", "Recycled particles snow 100 g", "Chalk 120 g"), choixTexte: true,
-    prixVariantes: { "Parchemin crème": 0.18, "Recycled particles snow 100 g": 0.2, "Chalk 120 g": 0.08 },
+    prixVariantes: { "Parchemin crème": 0.18, "Recycled particles snow 100 g": 0.2, "Chalk 120 g": 0.07 },
   },
   {
     id: "olin",
@@ -659,7 +676,7 @@ const PRODUITS = [
     description: "Un papier lisse et régulier, très bon à l'impression comme au dessin. Pour les projets d'édition qui méritent un beau papier.",
     categorie: "papiers", prix: 0.2, visuel: "papier", stock: "ok",
     couleurs: choix("Design 120 g", "Design regular", "Color blue"), choixTexte: true,
-    prixVariantes: { "Color blue": 0.3, "Design 120 g": 0.2, "Design regular": 0.2 },
+    prixVariantes: { "Color blue": 0.25, "Design 120 g": 0.2, "Design regular": 0.2 },
   },
   {
     id: "popset",
@@ -744,7 +761,7 @@ const PRODUITS = [
     description: "Pour reporter un dessin, superposer des recherches ou créer des effets de transparence en édition.",
     categorie: "papiers", prix: 0.2, visuel: "papier", stock: "ok",
     couleurs: choix("A3", "Raisin", "Rouleau", "Rouleau 37,5 cm × 20 m", "Rouleau Canson 40 g", "Rouleau blanc 26 g · 50 m"), choixTexte: true,
-    prixVariantes: { "A3": 0.2, "Raisin": 0.9, "Rouleau": 5, "Rouleau 37,5 cm × 20 m": 5.5, "Rouleau Canson 40 g": 12, "Rouleau blanc 26 g · 50 m": 0.35 },
+    prixVariantes: { "A3": 0.2, "Raisin": 0.75, "Rouleau": 5, "Rouleau 37,5 cm × 20 m": 5.5, "Rouleau Canson 40 g": 12, "Rouleau blanc 26 g · 50 m": 0.35 },
   },
   {
     id: "transparent",
@@ -752,9 +769,9 @@ const PRODUITS = [
     nom: "Film transparent",
     detail: "Office Tree A4 90 g ou Xerox",
     description: "Des feuilles transparentes imprimables, pour superposer des calques, faire des typons de sérigraphie ou des effets de transparence.",
-    categorie: "papiers", prix: 0.18, visuel: "papier", stock: "ok",
+    categorie: "papiers", prix: 0.15, visuel: "papier", stock: "ok",
     couleurs: choix("Office Tree A4 90 g", "Xerox"), choixTexte: true,
-    prixVariantes: { "Office Tree A4 90 g": 0.18, "Xerox": 0.54 },
+    prixVariantes: { "Office Tree A4 90 g": 0.15, "Xerox": 0.45 },
   },
   {
     id: "polypropylene",
@@ -762,7 +779,9 @@ const PRODUITS = [
     nom: "Feuille de polypropylène",
     detail: "Canson · format raisin",
     description: "Une feuille plastique souple et solide qui se plie, se coupe et se marque sans casser. Pour les maquettes, les pochettes et les objets.",
-    categorie: "papiers", prix: 7, visuel: "plaque", stock: "ok",
+    categorie: "papiers", prix: 6, visuel: "plaque", stock: "ok",
+    couleurs: choix("Polypropylène", "Canson polypropylène"), choixTexte: true,
+    prixVariantes: { "Polypropylène": 7, "Canson polypropylène": 6 },
   },
   {
     id: "kraft",
@@ -777,6 +796,7 @@ const PRODUITS = [
 
   {
     id: "papier-kraft",
+    image: "images/produits/papier-kraft.jpg",
     nom: "Papier kraft en rouleau",
     detail: "Blanc ou brun",
     description: "Un rouleau de papier kraft solide pour les grands formats, les fonds et l'emballage.",
@@ -917,6 +937,7 @@ const PRODUITS = [
 
   {
     id: "kit-lino",
+    image: "images/produits/kit-lino.jpg",
     nom: "Kit de linogravure",
     detail: "Pour débuter",
     description: "Tout le nécessaire pour commencer la linogravure : de quoi graver, encrer et imprimer.",
@@ -924,6 +945,7 @@ const PRODUITS = [
   },
   {
     id: "encre-lino",
+    image: "images/produits/encre-lino.jpg",
     nom: "Encre de gravure noire",
     detail: "Pour le lino",
     description: "Une encre noire pour imprimer ses gravures sur lino, au rouleau.",
@@ -931,6 +953,7 @@ const PRODUITS = [
   },
   {
     id: "gomme-graver",
+    image: "images/produits/gomme-graver.jpg",
     nom: "Gomme à graver (petite)",
     detail: "Se grave comme du beurre",
     description: "Une plaque de gomme tendre qui se grave sans effort avec les gouges : parfaite pour faire ses propres tampons.",
@@ -1028,6 +1051,7 @@ const PRODUITS = [
 
   {
     id: "colle-bois",
+    image: "images/produits/colle-bois.jpg",
     nom: "Colle à bois",
     detail: "Axton ou Sader",
     description: "Une colle blanche vinylique pour le bois, le balsa et le carton : prise solide et transparente en séchant.",
@@ -1037,6 +1061,7 @@ const PRODUITS = [
   },
   {
     id: "colle-vinylique",
+    image: "images/produits/colle-vinylique.jpg",
     nom: "Colle vinylique",
     detail: "Colle blanche polyvalente",
     description: "Une colle blanche pour le papier, le carton et le bois, qui devient transparente en séchant.",
@@ -1051,6 +1076,7 @@ const PRODUITS = [
   },
   {
     id: "baton-colle-scotch",
+    image: "images/produits/baton-colle-scotch.jpg",
     nom: "Bâton de colle Scotch",
     detail: "Colle en stick",
     description: "Un bâton de colle propre et sans coulure pour le papier et le carton léger.",
@@ -1071,7 +1097,7 @@ const PRODUITS = [
     nom: "Lames de scalpel",
     detail: "Recharges",
     description: "Une lame neuve, c'est une coupe nette et moins d'efforts. Change-la souvent !",
-    categorie: "outils", prix: 0.6, visuel: "cutter", stock: "ok",
+    categorie: "outils", prix: 0.5, visuel: "cutter", stock: "ok",
   },
   {
     id: "plaque-decoupe",
@@ -1164,6 +1190,7 @@ const PRODUITS = [
 
   {
     id: "cutter",
+    image: "images/produits/cutter.jpg",
     nom: "Cutter",
     detail: "Cutter ou lame de rechange",
     description: "Un cutter à lame sécable pour découper le carton, le papier et le carton plume.",
@@ -1173,6 +1200,7 @@ const PRODUITS = [
   },
   {
     id: "cutter-compas",
+    image: "images/produits/cutter-compas.jpg",
     nom: "Cutter compas",
     detail: "Pour découper des cercles",
     description: "Un compas à lame pour découper des cercles nets dans le papier, le carton ou le carton plume.",
@@ -1180,6 +1208,7 @@ const PRODUITS = [
   },
   {
     id: "compas",
+    image: "images/produits/compas.jpg",
     nom: "Compas",
     detail: "Seul ou avec équipement",
     description: "Un compas pour tracer des cercles précis, seul ou avec ses accessoires.",
@@ -1189,6 +1218,7 @@ const PRODUITS = [
   },
   {
     id: "plioir",
+    image: "images/produits/plioir.jpg",
     nom: "Plioir",
     detail: "Pour des plis nets",
     description: "Un plioir pour marquer et aplatir des plis nets : reliure, packaging, maquette.",
@@ -1196,6 +1226,7 @@ const PRODUITS = [
   },
   {
     id: "regle-calcul",
+    image: "images/produits/regle-calcul.jpg",
     nom: "Règle à calcul Raphoplex",
     detail: "Règle de mesure",
     description: "Une règle Raphoplex pour mesurer et tracer.",
@@ -1302,6 +1333,7 @@ const PRODUITS = [
   },
   {
     id: "carton-dessin",
+    image: "images/produits/carton-dessin.jpg",
     nom: "Carton à dessin",
     detail: "Pour transporter ses dessins",
     description: "Une pochette rigide pour transporter ses dessins sans les plier ni les abîmer.",
@@ -1311,6 +1343,7 @@ const PRODUITS = [
   },
   {
     id: "aimants",
+    image: "images/produits/aimants.jpg",
     nom: "Aimant rond",
     detail: "Pour accrocher ses dessins",
     description: "Des petits aimants ronds pour accrocher ses dessins et ses notes sur un tableau.",
