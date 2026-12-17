@@ -877,3 +877,6 @@ body.bloque .app-banniere { display: none; }
   /* Sur téléphone, la bannière se place au-dessus de la bulle de langue */
   .app-banniere { right: .8rem; left: .8rem; width: auto; bottom: 4.6rem; }
 }
+
+/* Le site est conçu en clair : on demande aux navigateurs (Samsung Internet, Chrome « mode sombre forcé ») de ne pas l’inverser. */
+:root { color-scheme: only light; }
