@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Gestion du stock · La COOP</title>
+  <link rel="icon" href="favicon.ico">
+  <link rel="stylesheet" href="gestion.css">
+</head>
+<body>
+  <header class="entete">
+    <div class="entete-titre">
+      <img src="images/logo.png" alt="" class="logo">
+      <div>
+        <h1>Gestion du stock</h1>
+        <p class="sous-titre">La COOP · ESAD Orléans</p>
+      </div>
+    </div>
+    <div class="entete-droite" id="zone-compte" hidden>
+      <span id="qui"></span>
+      <button class="bouton" id="deconnexion">Se déconnecter</button>
+    </div>
+  </header>
+
+  <!-- Connexion -->
+  <main id="ecran-connexion" class="connexion">
+    <form id="form-connexion" class="carte">
+      <h2>Connexion du bureau</h2>
+      <p>Seuls les membres du bureau peuvent modifier le stock. Le site public, lui, l'affiche en lecture seule.</p>
+      <label>Adresse e-mail <input type="email" id="email" autocomplete="username" required></label>
+      <label>Mot de passe <input type="password" id="mdp" autocomplete="current-password" required></label>
+      <button class="bouton bouton-plein" type="submit">Se connecter</button>
+      <p class="erreur" id="erreur-connexion" hidden></p>
+    </form>
+  </main>
+
+  <!-- Tableau de bord -->
+  <main id="ecran-gestion" hidden>
+    <section class="bandeau-synchro carte" id="synchro">
+      <span class="pastille" id="synchro-pastille"></span>
+      <div>
+        <strong id="synchro-titre">Synchro SumUp</strong>
+        <p id="synchro-texte">…</p>
+      </div>
+      <span class="direct" title="Les changements s'affichent tout seuls"><span class="point"></span> En direct</span>
+    </section>
+
+    <section class="resume">
+      <button class="tuile tuile-rupture" data-filtre="rupture"><strong id="nb-rupture">0</strong><span>épuisés</span></button>
+      <button class="tuile tuile-peu" data-filtre="peu"><strong id="nb-peu">0</strong><span>presque épuisés</span></button>
+      <button class="tuile tuile-ok" data-filtre="ok"><strong id="nb-ok">0</strong><span>en stock</span></button>
+      <button class="tuile tuile-nc" data-filtre="nc"><strong id="nb-nc">0</strong><span>pas encore comptés</span></button>
+    </section>
+
+    <section class="carte inconnus" id="bloc-inconnus" hidden>
+      <h2>Articles vendus sur SumUp mais inconnus du site</h2>
+      <p>Leur nom sur la caisse ne correspond à aucun article. Relie-les une fois pour toutes : les prochaines ventes seront comptées.</p>
+      <div id="liste-inconnus"></div>
+    </section>
+
+    <section class="outils">
+      <input type="search" id="recherche" placeholder="Rechercher un article (nom, écran de caisse…)">
+      <select id="filtre-ecran"><option value="">Tous les écrans de caisse</option></select>
+      <select id="filtre-etat">
+        <option value="">Tous les états</option>
+        <option value="alerte">À surveiller (épuisés + presque)</option>
+        <option value="rupture">Épuisés</option>
+        <option value="peu">Presque épuisés</option>
+        <option value="ok">En stock</option>
+        <option value="nc">Pas encore comptés</option>
+      </select>
+    </section>
+
+    <p class="aide">
+      <strong>Inventaire :</strong> tape la quantité comptée puis <kbd>Entrée</kbd>.
+      <strong>Livraison :</strong> utilise <kbd>+1</kbd> / <kbd>+10</kbd>.
+      <strong>Seuil :</strong> en dessous ou égal, l'article s'affiche « Plus que N » sur le site.
+      Les ventes de la caisse SumUp sont retirées automatiquement (environ une minute après).
+    </p>
+
+    <div id="tableau"></div>
+
+    <section class="carte journal">
+      <h2>Derniers mouvements</h2>
+      <ul id="journal"></ul>
+    </section>
+  </main>
+
+  <div class="toast" id="toast" hidden></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
+  <script src="gestion.js"></script>
+</body>
+</html>

@@ -17,10 +17,8 @@ supabase/.temp/
 supabase/.branches/
 supabase/functions/.env
 
-# Gestion du stock : reste uniquement sur l'ordinateur de la COOP
-gestion.html
-gestion.js
-gestion.css
+# Gestion du stock : en ligne depuis le 17/12/2026 (gestion.html), protégée par la connexion Supabase
+# (inscriptions fermées, comptes créés à la main). La caisse, elle, ne part jamais en ligne.
 
 # Outil local de mise à jour de l'app
 Mettre à jour l'app.command
